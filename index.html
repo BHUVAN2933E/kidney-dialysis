@@ -25,7 +25,7 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;m
 #vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 50%,transparent 50%,rgba(0,0,0,.55) 100%)}
 #grain{position:fixed;inset:-50%;pointer-events:none;z-index:1;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes gr{25%{transform:translate(3%,-2%)}50%{transform:translate(-2%,3%)}75%{transform:translate(2%,2%)}}
-#edge{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;box-shadow:inset 0 0 160px 40px var(--edge,#d9b86c)}
+#edge{will-change:opacity;position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;box-shadow:inset 0 0 160px 40px var(--edge,#d9b86c)}
 #frame i{position:fixed;width:26px;height:26px;border:1px solid rgba(242,236,223,.35);z-index:2;pointer-events:none}
 #frame i:nth-child(1){left:8px;top:8px;border-width:1px 0 0 1px}#frame i:nth-child(2){right:8px;top:8px;border-width:1px 1px 0 0}
 #frame i:nth-child(3){left:8px;bottom:8px;border-width:0 0 1px 1px}#frame i:nth-child(4){right:8px;bottom:8px;border-width:0 1px 1px 0}
@@ -163,7 +163,7 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 #arrive.go{animation:arr 3s cubic-bezier(.2,.8,.2,1) forwards}
 #arrive.go b{animation:arrB 3s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes arr{0%{opacity:0}14%{opacity:1}70%{opacity:1}100%{opacity:0}}
-@keyframes arrB{0%{filter:blur(14px);letter-spacing:.3em}26%{filter:none;letter-spacing:-.02em}}
+@keyframes arrB{0%{opacity:0;letter-spacing:.3em}26%{opacity:1;letter-spacing:-.02em}}
 .viewing #cross,.viewing #hint,.viewing #help,.viewing #arrive,.viewing #tape{opacity:0!important}
 /* always calm: no instrument clutter */
 #tele,#tape,#frame{display:none!important}
@@ -176,6 +176,53 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 #iRes::before{width:11px;height:11px}#iRes::after{width:5px;height:5px}
 .m-mobile #iRes{display:none}.m-mobile #info.min{top:auto!important;bottom:0!important;height:auto!important}
 .m-mobile .band::after{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(242,236,223,.25)}
+/* ---------- quiz ---------- */
+#quiz{position:fixed;inset:0;z-index:7;display:grid;place-items:end center;padding:16px 16px 34px;pointer-events:none}
+#quiz[hidden]{display:none}
+.qbox{pointer-events:auto;width:min(760px,100%);padding:26px 28px 22px;animation:qin .6s cubic-bezier(.2,.9,.2,1) both;border-top:2px solid var(--era)}
+@keyframes qin{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.qtop{display:flex;align-items:center;gap:14px;margin-bottom:14px}.qtop #qS{margin-left:auto;color:var(--era)}
+.qpips{display:flex;gap:6px}.qpips i{width:22px;height:3px;background:rgba(242,236,223,.15);transition:background .4s}.qpips i.cur{background:var(--ink)}.qpips i.ok{background:#5fd3a5}.qpips i.bad{background:#ff5d6c}
+#qX{width:36px;min-height:36px;padding:0}
+#qQ{font:500 clamp(26px,3.4vw,40px)/1.12 var(--serif);margin:0 0 20px;text-wrap:balance}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qopts button{min-height:64px;padding:12px 16px 12px 52px;text-align:left;text-transform:none;letter-spacing:0;font:500 15.5px/1.35 var(--mono);white-space:normal;position:relative;background:rgba(9,13,26,.8)}
+.qopts button kbd{position:absolute;left:14px;top:50%;transform:translateY(-50%)}
+.qopts button:hover:not(:disabled){border-color:var(--era);background:rgba(95,211,165,.08)}
+.qopts button:disabled{cursor:default}
+.qopts button.ok{border-color:#5fd3a5;background:rgba(95,211,165,.18);color:#e8fff6;animation:okp .9s ease-out}
+.qopts button.bad{border-color:#ff5d6c;background:rgba(255,93,108,.16);color:#ffe6e9;animation:badp .5s}
+.qopts button.dim{opacity:.4}
+@keyframes okp{0%{box-shadow:0 0 0 0 rgba(95,211,165,.9)}100%{box-shadow:0 0 0 22px rgba(95,211,165,0)}}
+@keyframes badp{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#qE{margin:16px 0 0;padding:12px 14px;border-left:2px solid var(--era);background:rgba(242,236,223,.04);color:#d4d6e0;font-size:14.5px;animation:fi .4s both}
+.qrow{margin-top:16px;justify-content:flex-end}
+#qS.bump{animation:bump .6s cubic-bezier(.3,1.8,.5,1)}@keyframes bump{40%{transform:scale(1.5);color:#fff}}
+.qres{text-align:center}.qres h2{font:500 44px/1.05 var(--serif);margin:10px 0 8px}.qres p{color:var(--mute);margin:0}
+.ring{--p:0;width:150px;height:150px;margin:14px auto 6px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--era) calc(var(--p)*1%),rgba(242,236,223,.1) 0);transition:--p 1s;position:relative}
+.ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#0a0d18}.ring b{position:relative;font:500 46px var(--serif)}
+.qres .qrow{justify-content:center}
+.quizon #timeline,.quizon #hint,.quizon #help,.quizon #cross{opacity:0!important;pointer-events:none}
+/* answer effects */
+#qFx{position:fixed;inset:0;z-index:8;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+#qFx .rays,#qFx .wave{position:absolute;left:50%;top:50%;opacity:0}
+#qFx .rays{width:180vmax;height:180vmax;margin:-90vmax;background:repeating-conic-gradient(from 0deg,rgba(95,211,165,.28) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%)}
+#qFx .wave{width:40px;height:40px;margin:-20px;border-radius:50%;border:3px solid #5fd3a5}
+#qBig{position:relative;font:600 clamp(70px,14vw,180px)/1 var(--serif);letter-spacing:.02em;opacity:0}
+#qFx.ok{background:radial-gradient(circle,rgba(95,211,165,.35),transparent 65%);animation:flash 1.4s ease-out forwards}
+#qFx.ok .rays{animation:rays 1.6s ease-out forwards}#qFx.ok .wave{animation:wave 1s ease-out forwards}
+#qFx.ok #qBig{color:#dfffee;text-shadow:0 0 40px rgba(95,211,165,.9),0 0 90px rgba(95,211,165,.6);animation:slam 1.5s cubic-bezier(.2,1.6,.4,1) forwards}
+#qFx.bad{background:radial-gradient(circle,transparent 30%,rgba(255,40,60,.45));animation:flash 1.2s ease-out forwards}
+#qFx.bad #qBig{color:#ffd9dd;text-shadow:-6px 0 rgba(255,40,80,.9),6px 0 rgba(60,200,255,.8);animation:glitch 1.3s steps(1) forwards}
+@keyframes flash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+@keyframes rays{0%{opacity:0;transform:scale(.3) rotate(0)}20%{opacity:1}100%{opacity:0;transform:scale(1.1) rotate(70deg)}}
+@keyframes wave{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(40)}}
+@keyframes slam{0%{opacity:0;transform:scale(3.2)}25%{opacity:1;transform:scale(1)}75%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(.9) translateY(-30px)}}
+@keyframes glitch{0%{opacity:1;transform:translate(0) skewX(0);clip-path:inset(0 0 0 0)}8%{transform:translate(-14px,4px) skewX(-12deg);clip-path:inset(12% 0 55% 0)}16%{transform:translate(12px,-6px) skewX(10deg);clip-path:inset(60% 0 8% 0)}24%{transform:translate(-6px,0);clip-path:inset(30% 0 30% 0)}32%{transform:translate(0);clip-path:inset(0 0 0 0)}48%{transform:translate(8px,2px) skewX(6deg);clip-path:inset(0 0 70% 0)}56%{transform:translate(0);clip-path:inset(0 0 0 0)}80%{opacity:1}100%{opacity:0}}
+body.shake #scene,body.shake .qbox{animation:shake .5s}
+@keyframes shake{10%,50%,90%{transform:translate(-10px,4px)}30%,70%{transform:translate(10px,-4px)}}
+.m-mobile .qbox{padding:18px 16px 16px}.m-mobile .qopts{grid-template-columns:1fr}.m-mobile .qopts button{min-height:52px;font-size:14px}.m-mobile #qQ{font-size:24px;margin-bottom:14px}.m-mobile .qpips{display:none}.m-mobile #quiz{place-items:end center;padding:10px}
+.m-tv .qbox{zoom:1.35}
 /* draggable info panel */
 .band{cursor:grab;touch-action:none}.band:active{cursor:grabbing}
 /* cinema mode while the narrator speaks */
@@ -329,6 +376,7 @@ header,#timeline,#hint,#help,#info,#pcard,#lead,#menuSheet{transition-property:o
     <button type="button" data-go="past"><span>I</span><em>Past</em></button>
     <button type="button" data-go="present"><span>II</span><em>Present</em></button>
     <button type="button" data-go="future"><span>III</span><em>Future</em></button>
+    <button type="button" data-go="quiz"><span>IV</span><em>Quiz</em></button>
   </nav>
   <div class="acts">
     <button id="tourBtn" type="button"><span>▸ </span><span class="lbl" id="tourTxt">Tour</span></button>
@@ -349,8 +397,25 @@ header,#timeline,#hint,#help,#info,#pcard,#lead,#menuSheet{transition-property:o
   <button type="button" data-go="past" style="color:#e0915a"><span class="node"></span><b>1943</b><small>Past</small></button>
   <button type="button" data-go="present" style="color:#6f9cff"><span class="node"></span><b>Today</b><small>Present</small></button>
   <button type="button" data-go="future" style="color:#b79cff"><span class="node"></span><b>Tomorrow</b><small>Future</small></button>
+  <button type="button" data-go="quiz" style="color:#5fd3a5"><span class="node"></span><b>Quiz</b><small>Test yourself</small></button>
 </div>
 <div id="cap" aria-hidden="true"></div>
+<section id="quiz" aria-live="polite" hidden>
+  <div class="qbox panel" id="qBox">
+    <div class="qtop"><span class="mono" id="qN">Question 1 / 5</span><div class="qpips" id="qPips"><i></i><i></i><i></i><i></i><i></i></div><span class="mono" id="qS">Score 0</span><button id="qX" type="button" aria-label="Leave the quiz">✕</button></div>
+    <h2 id="qQ"></h2>
+    <div class="qopts" id="qO"></div>
+    <p id="qE" hidden></p>
+    <div class="row qrow"><button class="pri" id="qNext" type="button" hidden>Next question →</button></div>
+  </div>
+  <div class="qbox panel qres" id="qRes" hidden>
+    <p class="mono" style="color:var(--era)">Quiz complete</p>
+    <div class="ring" id="qRing"><b id="qRS">0/5</b></div>
+    <h2 id="qRT"></h2><p id="qRD"></p>
+    <div class="row qrow"><button class="pri" id="qAgain" type="button">New quiz ↻</button><button id="qHome" type="button">Back to hallway</button></div>
+  </div>
+</section>
+<div id="qFx" aria-hidden="true"><div class="rays"></div><div class="wave"></div><b id="qBig"></b></div>
 <div id="mini" class="panel" role="region" aria-label="Narration player">
   <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
   <button id="mPlay" type="button" aria-label="Pause narration"><span id="mIco"></span></button>
@@ -508,6 +573,7 @@ const AREAS={
  past:{o:V(300,0,0),name:'The past',acc:0xe0915a,c1:[.85,.35,.12],c2:[1.,.84,.6],top:0x7a3412,bot:0x4a0f2a,plat:0x15120e,title:'Past',sub:'1924 – 1960s · the first artificial kidneys'},
  present:{o:V(600,0,0),name:'The present',acc:0x6f9cff,c1:[.12,.3,.95],c2:[.76,.88,1.],top:0x123a8a,bot:0x0c5866,plat:0x0e1312,title:'Present',sub:'Dialysis today, in hospital and at home'},
  future:{o:V(900,0,0),name:'The future',acc:0xb79cff,c1:[.5,.22,.9],c2:[.93,.84,1.],top:0x3d1a86,bot:0x701656,plat:0x0d0f15,title:'Future',sub:'Research that may replace dialysis'}};
+AREAS.quiz={o:V(1200,0,0),name:'The quiz',acc:0x5fd3a5,c1:[.08,.62,.45],c2:[.78,1.,.9],top:0x0c4a3a,bot:0x3a1460,plat:0x0d1512,title:'Quiz',sub:'Five questions · test what you learned'};
 for(const k in AREAS){const a=AREAS[k];a.g=new THREE.Group();a.g.position.copy(a.o);S.add(a.g);a.g.visible=k==='hall';a.tk=[];a.hits=[]}
 
 /* ---------- portal surface: one tiny shader, animated swirl tunnel ---------- */
@@ -577,19 +643,20 @@ const H=AREAS.hall.g,HW=3,HL0=6,HL1=-28;
    box(.012,.012,HL0-HL1,BASIC(0x9c8048),H,sx*(HW-.03),3.86,(HL0+HL1)/2)}
  const pm=L(0x141a2b),br=BASIC(0xd9b86c);
  for(let z=3;z>HL1+1;z-=4){const lp=mesh(new THREE.PlaneGeometry(3.2,3.2),glowMat(0xffd9a0,.09),H,0,.012,z);lp.rotation.x=-Math.PI/2;box(.9,.01,.01,br,H,0,3.96,z);
-   for(const sx of [-1,1]){const zz=z+2;if((sx<0&&Math.abs(zz+9)<1.8)||(sx>0&&Math.abs(zz+17)<1.8))continue;box(.14,4,.2,pm,H,sx*(HW-.07),2,zz);box(.008,3.4,.008,br,H,sx*(HW-.145),2,zz-.07);box(.008,3.4,.008,br,H,sx*(HW-.145),2,zz+.07);
+   for(const sx of [-1,1]){const zz=z+2;if((sx<0&&Math.abs(zz+9)<1.8)||(sx>0&&Math.abs(zz+17)<1.8)||(sx<0&&Math.abs(zz+21)<1.8))continue;box(.14,4,.2,pm,H,sx*(HW-.07),2,zz);box(.008,3.4,.008,br,H,sx*(HW-.145),2,zz-.07);box(.008,3.4,.008,br,H,sx*(HW-.145),2,zz+.07);
      const sp=mesh(new THREE.PlaneGeometry(.9,1.6),glowMat(0xffd9a0,.12),H,sx*(HW-.16),3.2,zz);sp.rotation.y=-sx*Math.PI/2}}}
 makePortal(H,-HW+.03,-9,Math.PI/2,'past','past','hall');
 makePortal(H,HW-.03,-17,-Math.PI/2,'present','present','hall');
 makePortal(H,0,HL1+.03,0,'future','future','hall');
-function sign(p,a,x,y,z,ry,w=2.8){const A=AREAS[a],ac='#'+A.acc.toString(16).padStart(6,'0'),num={past:'I',present:'II',future:'III'}[a];
+makePortal(H,-HW+.03,-21,Math.PI/2,'quiz','quiz','hall');
+function sign(p,a,x,y,z,ry,w=2.8){const A=AREAS[a],ac='#'+A.acc.toString(16).padStart(6,'0'),num={past:'I',present:'II',future:'III',quiz:'IV'}[a];
   textPlane(w,.62,896,(g,W,Hh)=>{g.textAlign='center';g.fillStyle=ac;g.font='700 26px Manrope, sans-serif';g.fillText(`OBS. ${num}  ·  EVENT HORIZON`,W/2,34);g.font='500 120px \"Cormorant Garamond", serif';g.fillText(A.title,W/2,140);g.fillStyle='rgba(242,236,223,.6)';g.font='400 26px Manrope, sans-serif';g.fillText(A.sub.toUpperCase(),W/2,186)},p,x,y,z,ry)}
-sign(H,'past',-HW+.02,3.55,-9,Math.PI/2);sign(H,'present',HW-.02,3.55,-17,-Math.PI/2);sign(H,'future',0,3.55,HL1+.02,0);
+sign(H,'past',-HW+.02,3.55,-9,Math.PI/2);sign(H,'present',HW-.02,3.55,-17,-Math.PI/2);sign(H,'future',0,3.55,HL1+.02,0);sign(H,'quiz',-HW+.02,3.55,-21,Math.PI/2);
 textPlane(4.6,.9,1024,(g,W,Hh)=>{g.textAlign='center';g.fillStyle='#f2ecdf';g.font='500 96px \"Cormorant Garamond", serif';g.fillText('Kidney dialysis',W/2,88);g.fillStyle='#d9b86c';g.font='500 26px Manrope, sans-serif';g.fillText('CATALOGUE Nº 01  ·  START WITH THE KIDNEY',W/2,150)},H,0,3.2,HL0-.02,Math.PI);
 
 /* ---------- era galleries: gradient sky, floating platform ---------- */
 const skyGeo=new THREE.SphereGeometry(45,48,32);
-for(const k of ['past','present','future']){const A=AREAS[k],g=A.g;
+for(const k of ['past','present','future','quiz']){const A=AREAS[k],g=A.g;
   const sky=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{a:{value:new THREE.Color(A.top)},b:{value:new THREE.Color(A.bot)},t:{value:0}},
     vertexShader:'varying vec3 vp;void main(){vp=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`uniform vec3 a;uniform vec3 b;uniform float t;varying vec3 vp;
@@ -784,6 +851,22 @@ ST.forEach((s,i)=>{const A=AREAS[s.a],g=new THREE.Group();g.position.set(s.x,0,s
     for(let q=0;q<fx.n;q++){const [a,rr,o]=fx.so[q],u=(o+t*.12)%1;dummy.position.set(Math.cos(a+t*.3)*rr,.95+u*(big?2.2:1.4),Math.sin(a+t*.3)*rr);dummy.scale.setScalar((big?.009:.008)*Math.sin(u*Math.PI)*(1-fx.vw*.5));dummy.updateMatrix();fx.sp.setMatrixAt(q,dummy.matrix)}fx.sp.instanceMatrix.needsUpdate=true;
     if(big){const sp2=1+fx.hot*2,sh2=fx.vw<.4;fx.mer.visible=fx.r1.visible=fx.r2.visible=sh2;fx.r1.material.opacity=.45*(1-fx.vw);fx.mer.scale.setScalar(1-fx.vw*.3);fx.gr.rotation.z=t*.03;fx.mer.rotation.y=t*.15;fx.r1.rotation.set(Math.PI/2+Math.sin(t*.6)*.35,t*.4*sp2,0);fx.r2.rotation.set(Math.PI/2+Math.cos(t*.5)*.4,-t*.3*sp2,0);fx.r1.position.y=1.45+Math.sin(t)*.05;fx.cone.material.opacity=(.06+fx.hot*.06)*(1-fx.vw*.7)}});
   const h=mesh(new THREE.CylinderGeometry(R0+.15,R0+.15,2,8),new THREE.MeshBasicMaterial(),g,0,1,0);h.visible=false;h.userData.i=i;A.hits.push(h)});
+const QC={pulse:0,err:0,spin:0};{const A=AREAS.quiz,g=new THREE.Group();g.position.set(0,0,1.2);A.g.add(g);
+  cyl(1.05,1.15,.9,new THREE.MeshPhongMaterial({color:0x151b2e,specular:0x3a3424,shininess:30}),g,0,.45,0,64);const rr=mesh(new THREE.TorusGeometry(1.06,.015,6,96),BASIC(A.acc),g,0,.9,0);rr.rotation.x=Math.PI/2;
+  const core=new THREE.Group();core.position.y=2.25;g.add(core);QC.core=core;
+  const ico=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(.75,1)),new THREE.LineBasicMaterial({color:A.acc,transparent:true,opacity:.9}));core.add(ico);QC.ico=ico;
+  const inner=mesh(new THREE.IcosahedronGeometry(.42,2),new THREE.MeshPhongMaterial({color:0x0b3a2c,emissive:A.acc,emissiveIntensity:.5,shininess:90,flatShading:true}),core);QC.inner=inner;
+  const halo=mesh(new THREE.PlaneGeometry(4,4),glowMat(A.acc,.35),core);QC.halo=halo;
+  const rm=new THREE.MeshBasicMaterial({color:A.acc,transparent:true,opacity:.55});QC.r1=mesh(new THREE.TorusGeometry(1.05,.008,6,128),rm,core);QC.r2=mesh(new THREE.TorusGeometry(1.25,.006,6,128),rm,core);
+  const q=textPlane(1.2,1.2,512,(x,W)=>{x.textAlign='center';x.textBaseline='middle';x.fillStyle='#e9fff6';x.font='500 380px "Cormorant Garamond", serif';x.fillText('?',W/2,W/2+20)},core,0,0,.01);QC.q=q;
+  QC.wave=mesh(new THREE.TorusGeometry(1,.03,8,96),new THREE.MeshBasicMaterial({color:A.acc,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}),g,0,2.25,0);QC.wave.rotation.x=Math.PI/2;QC.waveT=9;
+  const okC=new THREE.Color(0x5fd3a5),badC=new THREE.Color(0xff4d5e),tc=new THREE.Color();
+  A.tk.push((t,dt)=>{QC.pulse=damp(QC.pulse,0,2.2,dt);QC.err=damp(QC.err,0,2,dt);QC.spin=damp(QC.spin,0,1.5,dt);
+    core.rotation.y+=dt*(.5+QC.spin*9);ico.rotation.x+=dt*.3;core.position.y=2.25+Math.sin(t*1.2)*.08+(QC.err>.05?(Math.random()-.5)*.12*QC.err:0);
+    const sc=1+QC.pulse*.45;core.scale.setScalar(sc);q.lookAt(cam.position);halo.lookAt(cam.position);
+    tc.copy(okC).lerp(badC,Math.min(1,QC.err*1.3));ico.material.color.copy(tc);inner.material.emissive.copy(tc);inner.material.emissiveIntensity=.5+QC.pulse*1.5+QC.err;halo.material.color.copy(tc);halo.material.opacity=.3+QC.pulse*.5+QC.err*.4;rm.color.copy(tc);
+    QC.r1.rotation.set(Math.PI/2+Math.sin(t*.7)*.5,t*.8,0);QC.r2.rotation.set(Math.PI/2+Math.cos(t*.5)*.6,-t*.6,0);
+    QC.waveT+=dt;const w=QC.waveT;QC.wave.scale.setScalar(1+w*9);QC.wave.material.opacity=Math.max(0,1-w*1.2);QC.wave.material.color.copy(tc)})}
 const PARTS={
 cortex:['Renal cortex','The outer layer, wrapped in a tough capsule. It holds the glomeruli, where every filter begins.','Each kidney packs in around a million nephrons.'],
 pyramids:['Renal pyramids','Cone-shaped bundles of tubules in the medulla that concentrate the urine.','A kidney usually has about 7 to 18 of them.'],
@@ -898,10 +981,10 @@ function loopOf(kind){const c=AU.c,out=AU.G(0),srcs=[],ctl={};out.connect(AU.m);
   else if(kind==='whir'){const o=AU.osc('triangle',170);srcs.push(o);n=lfo(o.connect(AU.F('lowpass',500)),2.2,.3,.5)}
   else if(kind==='stepper'){const o=AU.osc('square',260);srcs.push(o);ctl.o=o;n=AU.G(0);o.connect(AU.F('lowpass',700)).connect(n);ctl.g=n}
   else if(kind==='hall'){const o=AU.osc('sine',110);srcs.push(o);n=AU.G(.05);o.connect(n)}
-  else{const f={past:[98,147],present:[196,294],future:[261.6,392]}[kind];n=AU.G(1);f.forEach((fr,i)=>{const o=AU.osc(i?'triangle':'sine',fr);srcs.push(o);o.connect(AU.F('lowpass',700)).connect(AU.G(.05)).connect(n)});n=lfo(n,.05,.12,.6);
+  else{const f={past:[98,147],present:[196,294],future:[261.6,392],quiz:[220,330]}[kind];n=AU.G(1);f.forEach((fr,i)=>{const o=AU.osc(i?'triangle':'sine',fr);srcs.push(o);o.connect(AU.F('lowpass',700)).connect(AU.G(.05)).connect(n)});n=lfo(n,.05,.12,.6);
 }
   n.connect(out);return{out,ctl,kind,stop(){const t=AU.c.currentTime;out.gain.setTargetAtTime(0,t,.15);srcs.forEach(s=>{try{s.stop(t+.8)}catch(_){}})}}}
-const LV={flow:.38,bubble:.32,rumble:.5,pump:.45,trickle:.35,whir:.2,stepper:.08,hall:.7,past:.65,present:.6,future:.65};
+const LV={flow:.38,bubble:.32,rumble:.5,pump:.45,trickle:.35,whir:.2,stepper:.08,hall:.7,past:.65,present:.6,future:.65,quiz:.6};
 function setPad(a){if(!AU.c)return;if(AU.pad)AU.pad.stop();AU.pad=loopOf(a);AU.pad.out.gain.setTargetAtTime(LV[a]*.55,AU.c.currentTime,.8)}
 function setModelSound(i){if(!AU.c)return;if(AU.model){AU.model.stop();AU.model=null}}
 function sfx(type,vol=1){if(!AU.c||!AU.on)return;const c=AU.c,n=c.currentTime,g=AU.G(0);g.connect(AU.m);
@@ -922,6 +1005,7 @@ function sfx(type,vol=1){if(!AU.c||!AU.on)return;const c=AU.c,n=c.currentTime,g=
   else if(type==='fanfare'){g.gain.value=1;[[0,[523.25,659.25,783.99]],[.22,[587.33,739.99,880]],[.44,[659.25,830.61,987.77,1318.5]]].forEach(([d,ch])=>ch.forEach(fr=>{const o=c.createOscillator(),gg=c.createGain(),t0=n+d;o.type='sawtooth';o.frequency.value=fr;const lp=AU.F('lowpass',2200);o.connect(lp).connect(gg).connect(g);gg.gain.setValueAtTime(0,t0);gg.gain.linearRampToValueAtTime(.045,t0+.02);gg.gain.exponentialRampToValueAtTime(.0001,t0+(d>.4?2.2:.5));o.start(t0);o.stop(t0+2.3)}))}
   else if(type==='pop'){ns(AU.F('bandpass',1800+Math.random()*2500,2),.05);env(.002,.18*vol,.05)}
   else if(type==='ui'){const o=c.createOscillator();o.frequency.value=2100;o.connect(g);env(.002,.03,.04);o.start(n);o.stop(n+.05)}
+  else if(type==='buzz'){g.gain.value=1;[[140,'sawtooth'],[147,'square']].forEach(([fr,ty])=>{const o=c.createOscillator(),gg=c.createGain(),lp=AU.F('lowpass',900);o.type=ty;o.frequency.setValueAtTime(fr,n);o.frequency.exponentialRampToValueAtTime(fr*.5,n+.45);o.connect(lp).connect(gg).connect(g);gg.gain.setValueAtTime(0,n);gg.gain.linearRampToValueAtTime(.12,n+.02);gg.gain.setValueAtTime(.12,n+.3);gg.gain.exponentialRampToValueAtTime(.0001,n+.55);o.start(n);o.stop(n+.6)});const s2=c.createBufferSource();s2.buffer=AU.wb;const ng=c.createGain();s2.connect(AU.F('lowpass',500)).connect(ng).connect(g);ng.gain.setValueAtTime(.25,n);ng.gain.exponentialRampToValueAtTime(.0001,n+.25);s2.start(n,0,.3)}
   else if(type==='hover'){const o=c.createOscillator();o.frequency.value=1400;o.connect(g);env(.002,.05,.06);o.start(n);o.stop(n+.07)}}
 
 /* ---------- narration scripts (played from vo/<id>.mp3 when present, otherwise the browser's voice) ---------- */
@@ -964,8 +1048,8 @@ $('#qBtn').onclick=()=>{setQuality(QS[(QS.indexOf(Q)+1)%3]);size();toast('Image 
 
 /* ---------- interface juice ---------- */
 let toastT=0;function toast(m,ic='✦'){const el=$('#toast');$('#toastT').textContent=m;el.querySelector('i').textContent=ic;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
-const ERA={hall:['#d9b86c','#f0dca8'],past:['#e0915a','#f4c39c'],present:['#7fa6ff','#c2d4ff'],future:['#b79cff','#dccfff']};
-const OBS={hall:['00','The hallway','J2026.9'],past:['I','The past','J1943.0'],present:['II','The present','J2026.9'],future:['III','The future','J20··']};
+const ERA={quiz:['#5fd3a5','#b5f0d8'],hall:['#d9b86c','#f0dca8'],past:['#e0915a','#f4c39c'],present:['#7fa6ff','#c2d4ff'],future:['#b79cff','#dccfff']};
+const OBS={quiz:['IV','The quiz','J2026.9'],hall:['00','The hallway','J2026.9'],past:['I','The past','J1943.0'],present:['II','The present','J2026.9'],future:['III','The future','J20··']};
 function eraUI(a){const [c1,c2]=ERA[a];const st=document.documentElement.style;st.setProperty('--era',c1);st.setProperty('--era2',c2);$('#where').textContent='Obs. '+OBS[a][0]+' · '+OBS[a][1];$('#tEP').textContent=OBS[a][2];movePill()}
 function movePill(){const b=document.querySelector('nav [data-go][aria-current=true]'),p=$('#pill');if(!b)return;p.style.width=b.offsetWidth+'px';p.style.transform=`translateX(${b.offsetLeft}px)`}
 addEventListener('resize',movePill);
@@ -986,7 +1070,7 @@ function ripple(x,y){if(RM)return;const d=document.createElement('div');d.classN
 const EYE=1.6,pos=V(0,EYE,4.4),vel={x:0,z:0};let jy=0,jv2=0,land=0,walked=0;
 let area='hall',yaw=0,pitch=-.04,tYaw=0,tPitch=-.04,turn=0,bob=0,bobAmt=0,lastStep=0,started=false,viewI=-1,hintI=-1,hintP=null,tourOn=false,tourT=0,busy=false,cool=0;
 const keys={},jv={x:0,y:0};
-function collide(){const mg=.4;
+function collide(){const mg=.4;if(area==='quiz'){const o=AREAS.quiz.o,dx=pos.x-o.x,dz=pos.z-(o.z+1.2),d=Math.hypot(dx,dz);if(d<1.6&&d>1e-4){pos.x=o.x+dx/d*1.6;pos.z=o.z+1.2+dz/d*1.6}}
   if(area==='hall'){pos.x=clamp(pos.x,-HW+mg,HW-mg);pos.z=clamp(pos.z,HL1+mg,HL0-mg)}
   else{const o=AREAS[area].o,dx=pos.x-o.x,dz=pos.z-o.z,d=Math.hypot(dx,dz);if(d>8.3){pos.x=o.x+dx/d*8.3;pos.z=o.z+dz/d*8.3}}
   for(const s of ST){if(s.a!==area)continue;const o=AREAS[area].o,cx=o.x+s.x,cz=o.z+s.z,dx=pos.x-cx,dz=pos.z-cz,d=Math.hypot(dx,dz),mn=s.mn;if(d<mn){if(d<1e-4)pos.z=cz+mn;else{pos.x=cx+dx/d*mn;pos.z=cz+dz/d*mn}}}}
@@ -1003,8 +1087,8 @@ function update(dt){
   if(cool<=0&&!busy)for(const p of portals){if(p.home!==area)continue;tv.set(pos.x,1,pos.z);p.g.worldToLocal(tv);if(Math.abs(tv.x)<1.15&&tv.z>-.3&&tv.z<.62){goArea(p.to,null,p);break}}}
 
 /* ---------- travel between areas ---------- */
-const SPAWN={hall:{x:0,z:4.4,yaw:0},past:{x:0,z:5,yaw:0},present:{x:0,z:5,yaw:0},future:{x:0,z:5,yaw:0}};
-const BACKTO={past:{x:-1.4,z:-9,yaw:-Math.PI/2},present:{x:1.4,z:-17,yaw:Math.PI/2},future:{x:0,z:-25.6,yaw:Math.PI}};
+const SPAWN={hall:{x:0,z:4.4,yaw:0},past:{x:0,z:5,yaw:0},present:{x:0,z:5,yaw:0},future:{x:0,z:5,yaw:0},quiz:{x:0,z:5,yaw:0}};
+const BACKTO={past:{x:-1.4,z:-9,yaw:-Math.PI/2},present:{x:1.4,z:-17,yaw:Math.PI/2},future:{x:0,z:-25.6,yaw:Math.PI},quiz:{x:-1.4,z:-21,yaw:-Math.PI/2}};
 let dive=null,arrT=-1,arrA=null,introT=-1;
 const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 const easeOB=x=>{x=clamp(x,0,1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -1015,14 +1099,14 @@ function arrival(to,from,keepCam){arrA=to;arrT=RM?9:0;
   portals.forEach((p,i)=>{if(p.home===to){p.ot=p.to===from?.1:-.5-i%3*.25;if(p.to===from)p.flash=1}});
   if(!RM&&!keepCam){const fw=dirV(yaw,0),back=to==='hall'?1.2:2.2;cp.set(pos.x,EYE+.3,pos.z).addScaledVector(fw,-back);lt.copy(cp).add(fw.multiplyScalar(10));wbl=0;cam.fov=98;cam.updateProjectionMatrix()}
   banner(to);setTimeout(()=>sfx('arrive'),200);if(!RM){let j=0;for(const s of ST){if(s.a!==to)continue;const d=(.3+j*.2+.6)*1000;j++;setTimeout(()=>{if(area!==s.a)return;s.top.getWorldPosition(tv);tv.y+=.3;burst(tv,AREAS[s.a].acc||0x4f8a99,30,2.4,.04)},d)}}if(!RM)setTimeout(()=>sfx('rise'),450)}
-function goArea(to,then,portal){if(busy)return;ptip.classList.remove('on');hovM=false;SEL.hov=null;busy=true;const from=area;if(!playBuf('portal',.9))sfx('portal');
+function goArea(to,then,portal){if(busy)return;if(QZ.on&&to!=='quiz')quizClose();ptip.classList.remove('on');hovM=false;SEL.hov=null;busy=true;const from=area;if(!playBuf('portal',.9))sfx('portal');
   const f=$('#fade'),A2=AREAS[to],col=to==='hall'?'#f4f2ee':hex(A2.top),acc=to==='hall'?'#dcd8d0':hex(A2.acc);
   f.style.background=`radial-gradient(circle at 50% 50%,${acc} 0%,#05060a 45%,#000 100%)`;
   const swap=()=>{dive=null;for(const k in keys)keys[k]=false;if(viewI>=0&&!then){viewI=-1;info.classList.remove('open');document.body.classList.remove('viewing')}
     AREAS[area].g.visible=false;area=to;AREAS[to].g.visible=true;S.background=AREAS[to].sky||HALLBG;S.fog=to==='hall'?HAZE:null;const sp=to==='hall'&&from!=='hall'?BACKTO[from]:SPAWN[to],o=AREAS[to].o;
     pos.set(o.x+sp.x,EYE,o.z+sp.z);yaw=tYaw=sp.yaw;pitch=tPitch=-.04;vel.x=vel.z=0;cp.set(pos.x,EYE,pos.z);lt.copy(cp).add(dirV(yaw,pitch).multiplyScalar(10));wbl=1;
     $('#where').textContent=AREAS[to].name;document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===to));eraUI(to);
-    setPad(to);hintI=-1;hintP=null;showHint();cool=1.4;arrival(to,from,!!then);if(then)then();
+    setPad(to);hintI=-1;hintP=null;showHint();cool=1.4;arrival(to,from,!!then);if(then)then();if(to==='quiz'){setTimeout(()=>{if(area==='quiz'&&!QZ.on)quizStart()},RM?100:1400)}
     requestAnimationFrame(()=>requestAnimationFrame(()=>{f.classList.remove('on');busy=false}))};
   if(portal&&!RM&&viewI<0){portal.surf.updateMatrixWorld();dive={p:portal,t:0,from:cp.clone(),look:lt.clone()};portal.flash=1;tv.set(0,1.55,.3);portal.g.localToWorld(tv);burst(tv,new THREE.Color().setRGB(...AREAS[portal.area].c2),40,3.2,.05,0);setTimeout(()=>f.classList.add('on'),430);setTimeout(swap,900)}
   else{f.classList.add('on');setTimeout(swap,RM?60:480)}}
@@ -1094,7 +1178,61 @@ document.querySelectorAll('.dopts button').forEach(x=>x.onclick=()=>{applyMode(x
 $('#menuBtn').onclick=()=>{const sh=$('#menuSheet'),o=sh.hidden;sh.hidden=!o;$('#menuBtn').setAttribute('aria-expanded',o);if(o)movePill()};
 document.addEventListener('click',e=>{const sh=$('#menuSheet');if(MODE==='mobile'&&!sh.hidden&&e.target.closest('#menuSheet button')&&!e.target.closest('#qBtn,#snd')){sh.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}});
 $('#devBtn').onclick=()=>{if(started)resetAll(true);else openDevice()};
-function resetAll(toDevice){if(busy)return;busy=true;tourOn=false;$('#tourTxt').textContent='Tour';$('#bar').hidden=true;if(viewI>=0)closeView();voStop();selectPart(null,true);
+/* ---------- quiz ---------- */
+const QBANK=[
+['How much blood plasma do your kidneys filter in a day?',['About 180 litres','About 18 litres','About 1.8 litres','About 1,800 litres'],'Together the kidneys filter about 180 litres a day and return almost all of it.'],
+['Roughly how many nephrons are in each kidney?',['About a million','About a thousand','About ten thousand','About a billion'],'Each kidney holds around a million tiny filters called nephrons.'],
+['Who built the first practical artificial kidney in 1943?',['Willem Kolff','Belding Scribner','William Bowman','Georg Haas'],'Willem Kolff built it in the occupied Netherlands.'],
+['What did Kolff use as his dialysis membrane?',['Cellophane sausage casing','Rubber garden hose','Glass fibre','Silk thread'],'Sausage casing had tiny pores that let small waste molecules through.'],
+['In which year did Kolff’s machine first save a patient?',['1945','1943','1952','1960'],'In 1945 a 67-year-old woman recovered: the first clear success.'],
+['What is the knot of capillaries where filtering begins?',['The glomerulus','The ureter','The calyx','The adrenal gland'],'Blood pressure pushes water and small molecules through the glomerulus.'],
+['What is a typical hemodialysis schedule?',['About 4 hours, 3 times a week','1 hour every day','8 hours once a week','30 minutes twice a week'],'Most patients have about four hours of treatment, three times a week.'],
+['Roughly how fast does a dialysis roller pump move blood?',['300–450 mL a minute','30–45 mL a minute','3–4.5 litres a minute','3,000 mL a minute'],'A roller pump moves roughly 300–450 mL of blood a minute.'],
+['What is the cleaning fluid used in dialysis called?',['Dialysate','Plasma','Filtrate','Bile'],'Dialysate flows past the membrane and carries waste away.'],
+['Which process moves waste from the blood into the dialysate?',['Diffusion','Evaporation','Freezing','Combustion'],'Waste moves from high concentration in the blood to low in the dialysate.'],
+['Inside a dialyzer, blood and dialysate flow…',['In opposite directions','In the same direction','Only the blood moves','They take turns'],'Counter-current flow keeps the concentration difference high along the fibres.'],
+['What does a fistula join together?',['An artery and a vein','Two veins','Two arteries','A vein and the bladder'],'A fistula makes a strong vessel for dialysis needles.'],
+['Which tube carries urine from the kidney to the bladder?',['The ureter','The urethra','The renal vein','The aorta'],'The ureter carries urine down to the bladder.'],
+['At roughly what level of kidney function is dialysis or a transplant needed?',['About 10–15% of normal','About 50% of normal','About 80% of normal','About 30–40% of normal'],'Kidney failure is usually below about 10–15% of normal function.'],
+['Which hormone made by the kidneys drives red blood cell production?',['Erythropoietin','Insulin','Adrenaline','Melatonin'],'Erythropoietin, or EPO, tells the bone marrow to make red blood cells.'],
+['What sits on top of each kidney?',['The adrenal gland','The pancreas','The spleen','The gallbladder'],'The adrenal glands make hormones such as adrenaline and cortisol.'],
+['Peritoneal dialysis uses which natural membrane?',['The lining of the abdomen','The skin','The lungs','The stomach wall'],'The peritoneum, the lining of the abdomen, acts as the filter.'],
+['About what share of the heart’s output goes to the kidneys?',['About a fifth','About half','About a hundredth','About three quarters'],'Together the kidneys receive about a fifth of the heart’s output.'],
+['What stops air bubbles reaching the patient during hemodialysis?',['An air detector and clamp','The roller pump','The concentrate jugs','The monitor screen'],'If air is detected, a clamp shuts the line instantly.'],
+['Which 1960 invention allowed patients to have dialysis again and again?',['The Scribner shunt','The Kolff coupling','The Bowman loop','The Henle tube'],'Scribner’s Teflon shunt made repeated, long-term dialysis possible.'],
+['How much of the filtered water does the tubule take back?',['About 99%','About 50%','About 10%','About 75%'],'The tubule reabsorbs about 99% of the filtered water.'],
+['What makes portable dialysis machines hard to build?',['Size, battery life and safe blood access','Blood can only be cleaned in hospitals','Kidneys reject portable machines','They need 100 litres of water a minute'],'Miniaturising pumps and power, and keeping blood access safe, are the big challenges.'],
+['What does the hormone ADH do in the collecting duct?',['Helps the body keep more water','Filters the blood','Makes red blood cells','Stops blood flow'],'ADH opens water channels so more water is kept.'],
+['What is the job of the renal pelvis?',['Funnels urine into the ureter','Filters the blood','Makes hormones','Pumps blood'],'The renal pelvis gathers urine and passes it to the ureter.'],
+['Why are most dialyzers thrown away after one use?',['To keep treatment clean and safe','They melt during use','They are made of paper','They only work once a year'],'Many clinics use each disposable dialyzer only once.']];
+const QZ={on:false,qs:[],i:0,score:0,lock:false,last:[]};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function quizStart(){const pool=shuf(QBANK.map((_,i)=>i).filter(i=>!QZ.last.includes(i)));const pick=pool.slice(0,5);QZ.last=pick;
+  QZ.qs=pick.map(i=>{const [q,opts,e]=QBANK[i];const o=shuf(opts.map((t,k)=>({t,ok:k===0})));return{q,o,e}});QZ.i=0;QZ.score=0;QZ.on=true;
+  $('#quiz').hidden=false;$('#qRes').hidden=true;$('#qBox').hidden=false;document.body.classList.add('quizon');document.querySelectorAll('#qPips i').forEach(p=>p.className='');$('#qS').textContent='Score 0';qRender();QC.spin=1;sfx('arrive')}
+function qRender(){const Q=QZ.qs[QZ.i];QZ.lock=false;$('#qN').textContent=`Question ${QZ.i+1} / 5`;document.querySelectorAll('#qPips i').forEach((p,k)=>{if(k===QZ.i)p.classList.add('cur')});
+  $('#qQ').textContent=Q.q;const O=$('#qO');O.textContent='';Q.o.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<kbd>${k+1}</kbd>`;b.append(o.t);b.onclick=()=>qAnswer(k);b.onpointerenter=()=>sfx('ui');O.append(b)});
+  $('#qE').hidden=true;$('#qNext').hidden=true;const box=$('#qBox');box.style.animation='none';void box.offsetWidth;box.style.animation='';setTimeout(()=>O.firstChild&&O.firstChild.focus({preventScroll:true}),50)}
+function qFx(kind,word){const fx=$('#qFx');fx.className='';void fx.offsetWidth;$('#qBig').textContent=word;fx.className=kind;clearTimeout(qFx.t);qFx.t=setTimeout(()=>fx.className='',1700)}
+function qAnswer(k){if(QZ.lock)return;QZ.lock=true;const Q=QZ.qs[QZ.i],bs=[...document.querySelectorAll('#qO button')];bs.forEach(b=>b.disabled=true);const good=Q.o[k].ok,ci=Q.o.findIndex(o=>o.ok),pip=document.querySelectorAll('#qPips i')[QZ.i];pip.classList.remove('cur');
+  tv.set(0,2.25,1.2).add(AREAS.quiz.o);
+  if(good){QZ.score++;bs[k].classList.add('ok');pip.classList.add('ok');bs.forEach((b,j)=>{if(j!==k)b.classList.add('dim')});const sEl=$('#qS');sEl.textContent='Score '+QZ.score;sEl.classList.remove('bump');void sEl.offsetWidth;sEl.classList.add('bump');
+    qFx('ok',['Correct!','Brilliant!','Spot on!','Nailed it!','Excellent!'][Math.random()*5|0]);QC.pulse=1;QC.spin=1;QC.waveT=0;
+    for(const c of [0x5fd3a5,0xd9b86c,0xffffff,0x6f9cff,0xb79cff])burst(tv,c,26,4.2,.06);if(!RM){confettiSmall()}sfx('discover');setTimeout(()=>playBuf('pop',.9,1.25)||sfx('pop'),80);shake(.15)}
+  else{bs[k].classList.add('bad');bs[ci].classList.add('ok');pip.classList.add('bad');bs.forEach((b,j)=>{if(j!==k&&j!==ci)b.classList.add('dim')});qFx('bad','Wrong');QC.err=1.2;
+    for(let n=0;n<3;n++)burst(tv,0xff4d5e,22,3,.05,-.5);sfx('buzz');document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),520);shake(.35)}
+  const e=$('#qE');e.textContent=(good?'✓ ':'✗ The answer is “'+Q.o[ci].t+'”. ')+Q.e;e.hidden=false;const nb=$('#qNext');nb.textContent=QZ.i<4?'Next question →':'See my score →';nb.hidden=false;setTimeout(()=>nb.focus({preventScroll:true}),400)}
+function qNext(){if(!QZ.lock)return;QZ.i++;if(QZ.i<5)qRender();else qResults()}
+function qResults(){const s2=QZ.score;$('#qBox').hidden=true;const R2=$('#qRes');R2.hidden=false;R2.style.animation='none';void R2.offsetWidth;R2.style.animation='';
+  $('#qRS').textContent=s2+'/5';const ring=$('#qRing');ring.style.setProperty('--p',0);requestAnimationFrame(()=>{let p=0;const target=s2*20,iv=setInterval(()=>{p=Math.min(target,p+2);ring.style.setProperty('--p',p);if(p>=target)clearInterval(iv)},16)});
+  const [t,d]=s2===5?['Perfect score!','You’re a dialysis expert. Every answer right.']:s2===4?['Excellent!','Just one slipped past you.']:s2===3?['Good job!','You know the basics well.']:s2===2?['Not bad','Explore the exhibits and try again.']:['Keep exploring','Walk the portals, then take a new quiz.'];
+  $('#qRT').textContent=t;$('#qRD').textContent=d;if(s2>=3){confetti();sfx('fanfare')}else sfx('chime');QC.pulse=1;QC.spin=1;QC.waveT=0;setTimeout(()=>$('#qAgain').focus({preventScroll:true}),300)}
+function quizClose(){QZ.on=false;$('#quiz').hidden=true;document.body.classList.remove('quizon')}
+function confettiSmall(){if(RM)return;fxc.width=innerWidth*Math.min(DPR,2);fxc.height=innerHeight*Math.min(DPR,2);const cols=['#5fd3a5','#d9b86c','#f2ecdf','#6f9cff','#b79cff'];
+  for(let i=0;i<70;i++)conf.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*16,vy:-5-Math.random()*11,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:6+Math.random()*7,h:3+Math.random()*5,c:cols[i%cols.length],t:0});if(!confOn){confOn=true;requestAnimationFrame(confStep)}}
+let shakeA=0;function shake(a){if(!RM)shakeA=Math.max(shakeA,a)}
+$('#qNext').onclick=qNext;$('#qAgain').onclick=()=>{quizStart()};$('#qHome').onclick=()=>{quizClose();goArea('hall')};$('#qX').onclick=()=>{quizClose();goArea('hall')};
+function resetAll(toDevice){if(busy)return;quizClose();busy=true;tourOn=false;$('#tourTxt').textContent='Tour';$('#bar').hidden=true;if(viewI>=0)closeView();voStop();selectPart(null,true);
   seen.clear();document.querySelectorAll('#disc .dots i').forEach(e=>e.classList.remove('on'));$('#discN').textContent='0/'+ST.length;
   if(!playBuf('portal',.6))sfx('whoosh');const f=$('#fade');f.style.background='radial-gradient(circle at 50% 50%,#d9b86c 0%,#05060a 45%,#000 100%)';f.classList.add('on');
   setTimeout(()=>{for(const k in keys)keys[k]=false;jv.x=jv.y=0;AREAS[area].g.visible=false;area='hall';AREAS.hall.g.visible=true;S.background=HALLBG;S.fog=HAZE;
@@ -1108,6 +1246,7 @@ $('#enter').onclick=start;$('#tourGo').onclick=startTour;
 
 addEventListener('keydown',e=>{
   if(!started){if(e.key==='Enter'&&$('#intro').classList.contains('open')&&e.target.tagName!=='BUTTON')start();return}
+  if(QZ.on){if(/^[1-4]$/.test(e.key)&&!$('#qBox').hidden){qAnswer(+e.key-1);e.preventDefault()}else if(e.key==='Escape'){quizClose();goArea('hall')}return}
   if(e.key==='Enter'&&viewI<0&&e.target.tagName!=='BUTTON'){if(hintP)goArea(hintP,null,portals.find(q=>q.home===area&&q.to===hintP));else if(hintI>=0)openView(hintI);return}
   if(viewI>=0){if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();voToggle();return}if(e.key==='Escape'){if(document.body.classList.contains('cine'))showUI=true;else if(SEL.id)selectPart(null);else closeView()}else if(e.key===']'||e.key==='.')stepPart(1);else if(e.key==='['||e.key===',')stepPart(-1);else if(e.key==='ArrowRight')$('#next').click();else if(e.key==='ArrowLeft')$('#prev').click();return}
   if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
@@ -1147,7 +1286,7 @@ function loop(t){if(!running)return;const ms=t-last,dt=Math.min(.05,ms/1000);las
     land=damp(land,0,6,dt);const want=V(pos.x,EYE+jy-land*.09+Math.sin(bob*2)*.022*bobAmt,pos.z),look=want.clone().add(dirV(yaw,pitch).multiplyScalar(10));
     if(wbl>=1||RM){cp.copy(want);lt.copy(look)}else{const k=1-Math.exp(-(2.5+wbl*wbl*40)*dt);cp.lerp(want,k);lt.lerp(look,k)}}
   const pf=innerHeight>innerWidth?1.22:1,fov=(dive?104:viewI>=0?52:64)*(dive?1:pf);if(Math.abs(cam.fov-fov)>.05){cam.fov=RM?fov:damp(cam.fov,fov,dive?2.2:arrT>=0&&arrT<2?1.8:2.5,dt);cam.updateProjectionMatrix()}
-  cam.position.copy(cp);cam.lookAt(lt);
+  cam.position.copy(cp);cam.lookAt(lt);if(shakeA>.002){cam.position.x+=(Math.random()-.5)*shakeA*.4;cam.position.y+=(Math.random()-.5)*shakeA*.4;cam.rotation.z+=(Math.random()-.5)*shakeA*.08;shakeA*=Math.exp(-dt*6)}
   const A=AREAS[area];for(const f of A.tk)f(clock,dt);
   if(arrT>=0&&arrT<4){arrT+=dt;const AA=AREAS[arrA];let j=0;for(const s of ST){if(s.a!==arrA)continue;const d=.3+j*.2;j++;
       s.g.position.y=-1.5*(1-ease((arrT-d)/.9));s.top.scale.setScalar(Math.max(.001,easeOB((arrT-d-.45)/.8)));s.U.uRev.value=RM?1:clamp((arrT-d-.4)/1.4,0,1)}
@@ -1195,7 +1334,9 @@ function capTick(){cineTick();const on=viewI>=0&&(VO.st==='playing'||VO.st==='pa
 
 const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve();
 ready.then(()=>{texts.forEach(t=>{const {c,draw,w,h,sc}=t.userData;const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(sc,0,0,sc,0,0);draw(x,w,h);t.needsUpdate=true});
-  $('#lbar i').style.width='100%';for(const k in AREAS)AREAS[k].g.visible=true;R.compile(S,cam);for(const k in AREAS)AREAS[k].g.visible=k==='hall';requestAnimationFrame(loop);setTimeout(()=>$('#load').classList.add('gone'),350);eraUI('hall');applyMode((()=>{try{return localStorage.getItem('dialysis-mode')}catch(_){}})()||detect());openDevice()});
+  $('#lbar i').style.width='100%';{const sp=cam.position.clone(),sq=cam.quaternion.clone();for(const k in AREAS){for(const j in AREAS)AREAS[j].g.visible=j===k;S.background=AREAS[k].sky||HALLBG;S.fog=k==='hall'?HAZE:null;const o=AREAS[k].o,s2=SPAWN[k]||{x:0,z:4.4};cam.position.set(o.x+s2.x,EYE,o.z+s2.z);cam.lookAt(o.x,EYE,o.z-5);R.render(S,cam);cam.lookAt(o.x,EYE,o.z+10);R.render(S,cam)}
+  S.traverse(o=>{const m=o.material;if(m)for(const t of ['map'])if(m[t])R.initTexture(m[t])});cam.position.copy(sp);cam.quaternion.copy(sq);S.background=HALLBG;S.fog=HAZE}
+  for(const k in AREAS)AREAS[k].g.visible=k==='hall';requestAnimationFrame(loop);setTimeout(()=>$('#load').classList.add('gone'),350);eraUI('hall');applyMode((()=>{try{return localStorage.getItem('dialysis-mode')}catch(_){}})()||detect());openDevice()});
 $('#lbar i').style.width='70%';{const msgs=['CALIBRATING OPTICS','ALIGNING EPOCHS','MAPPING EVENT HORIZONS','CATALOGUING OBJECTS'];let k=0;const iv=setInterval(()=>{k++;const el=$('#lmsg');if(!el||$('#load').classList.contains('gone')){clearInterval(iv);return}el.textContent=msgs[k%msgs.length]},450)}
 }
 }
