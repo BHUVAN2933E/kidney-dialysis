@@ -49,6 +49,55 @@ nav button:hover{color:var(--ink);background:rgba(242,236,223,.04)}
 nav button[aria-current=true]{color:var(--ink)}
 nav button[aria-current=true] em{color:var(--era)}
 .acts{display:flex;gap:6px;align-items:center}
+#menuBtn{display:none;width:44px;min-height:44px;padding:0;flex-direction:column;gap:5px;align-items:center;justify-content:center}
+#menuBtn i{display:block;width:18px;height:1.5px;background:var(--ink);transition:transform .3s,opacity .3s}
+#menuBtn[aria-expanded=true] i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}#menuBtn[aria-expanded=true] i:nth-child(2){opacity:0}#menuBtn[aria-expanded=true] i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+#menuSheet{position:fixed;top:66px;left:10px;right:10px;z-index:6;padding:12px;display:flex;flex-direction:column;gap:10px;animation:fi .3s both}
+#menuSheet[hidden]{display:none}
+#menuSheet nav{width:100%}#menuSheet nav button{flex:1;justify-content:center;min-height:48px}#menuSheet nav button em{display:inline!important}
+#menuSheet .acts{flex-wrap:wrap}#menuSheet .acts>*{flex:1 1 calc(50% - 6px);justify-content:center;min-height:48px}#menuSheet .acts .lbl{display:inline!important}#menuSheet #disc .dots{display:flex!important}
+/* device chooser */
+#device{z-index:11;background:radial-gradient(ellipse at 50% 30%,rgba(10,14,32,.75),rgba(3,5,12,.97) 70%)}
+.dcard{margin:auto;width:100%;max-width:900px;text-align:center;animation:fi .8s .2s both}
+.dcard h2{font:500 clamp(36px,6vw,64px)/1 var(--serif);margin:10px 0 10px}
+.dcard .sub{color:var(--mute);margin:0 0 30px}
+.dopts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.dopts button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0;padding:28px 16px 22px;text-transform:none;letter-spacing:0;font:500 14px var(--mono);background:rgba(9,13,26,.75);transition:border-color .25s,transform .25s,background .25s}
+.dopts button:hover,.dopts button:focus-visible{transform:translateY(-4px);background:rgba(217,184,108,.08)}
+.dopts svg{width:84px;height:64px}.dopts svg *{fill:none;stroke:var(--era);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.dopts b{font:600 26px/1.1 var(--serif);color:var(--ink)}
+.dopts span{color:var(--mute);font-size:13px}
+.dopts em{display:none;position:absolute;top:10px;right:10px;font:700 9px var(--mono);letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#0a0d18;background:var(--era);padding:3px 7px}
+.dopts button.rec{border-color:var(--era)}.dopts button.rec em{display:block}
+/* ---------- MOBILE LAYOUT ---------- */
+.m-mobile #menuBtn{display:inline-flex}
+.m-mobile header{top:10px;left:10px;right:10px;max-width:none;gap:10px;justify-content:space-between;flex-wrap:nowrap}
+.m-mobile header .brand .t{display:block!important}.m-mobile h1{font-size:20px}.m-mobile .sig{width:32px;height:32px}
+.m-mobile #tele,.m-mobile #tape,.m-mobile #frame,.m-mobile #help,.m-mobile #grain{display:none!important}
+.m-mobile #timeline{bottom:8px;padding:0}.m-mobile #timeline button{min-height:50px;padding:4px 10px}.m-mobile #timeline b{font-size:15px}.m-mobile #timeline small{display:none}.m-mobile #timeline::before{left:18px;right:18px}
+.m-mobile #hint{bottom:78px;padding:8px 12px}.m-mobile #hint b{font-size:16px}
+.m-mobile #arrive b{font-size:clamp(48px,16vw,80px)}.m-mobile #arrive span{font-size:10px;letter-spacing:.16em}
+.m-mobile #info{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:52dvh!important;transform:translateY(105%)}
+.m-mobile #info.open{transform:none}
+.m-mobile .band{padding:14px 18px 12px}.m-mobile .band svg{width:110px;height:110px}.m-mobile #it{font-size:26px;margin-bottom:6px}.m-mobile #ie,.m-mobile #des{font-size:9.5px}
+.m-mobile .scroll{padding:14px 18px 6px}.m-mobile #info .lead{font-size:14px}
+.m-mobile #chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.m-mobile #chips::-webkit-scrollbar{display:none}.m-mobile #chips button{flex:none}
+.m-mobile .foot{padding:10px 12px 12px}.m-mobile #voice{gap:10px}.m-mobile #vBtn{width:46px;height:46px}.m-mobile #vBtn svg.ring{width:56px;height:56px}.m-mobile #vTxt{font-size:17px}
+.m-mobile #info .row{margin-top:10px}.m-mobile #info .row button{min-height:44px}.m-mobile #ihelp{display:none}
+.m-mobile.selp #cap{opacity:0}.m-mobile #cap{bottom:calc(52dvh + 10px)!important;left:50%!important;font-size:15px;max-width:calc(100% - 24px);padding:8px 12px}
+.m-mobile #pcard{left:10px!important;right:10px;top:66px!important;width:auto!important;padding:10px 12px;max-height:calc(48dvh - 76px);overflow:auto}.m-mobile #pcT{font-size:22px;margin-bottom:6px}.m-mobile #pcK{font-size:15px;margin-bottom:8px}.m-mobile #pcD{font-size:12.5px;margin-bottom:8px}.m-mobile #pcard .lbl{display:none}.m-mobile #pcard .row button{min-height:38px}.m-mobile #lead{display:none}
+.m-mobile .card{grid-template-columns:1fr}.m-mobile .orrery{display:none}.m-mobile .copy{padding:4px}.m-mobile .card h2{font-size:44px}.m-mobile .cat b{font-size:16px}.m-mobile .meta{gap:10px;font-size:9px}
+.m-mobile .card .row button{flex:1;padding:0 10px;letter-spacing:.1em;white-space:normal;line-height:1.2}.m-mobile #toast{top:70px;max-width:calc(100% - 20px)}
+.m-mobile .viewing header{max-width:none}
+/* ---------- TV / BIG SCREEN LAYOUT ---------- */
+.m-tv header,.m-tv #timeline,.m-tv #tele,.m-tv #hint,.m-tv #help,.m-tv #toast,.m-tv #tape{zoom:1.35}
+.m-tv #info{zoom:1.3}.m-tv .card,.m-tv .dcard{zoom:1.25}
+.m-tv #cap{bottom:190px;font-size:32px;max-width:min(1100px,calc(100% - 80px))}
+.m-tv #pcard{width:440px!important;padding:20px 22px}.m-tv #pcT{font-size:44px}.m-tv #pcD{font-size:18px}.m-tv #pcK{font-size:24px}.m-tv #pcard .lbl{font-size:12px}
+.m-tv #cross{width:60px;height:60px;margin:-30px}
+.m-tv button:focus-visible{outline:3px solid var(--era);outline-offset:4px}
+@media(min-width:701px){.m-tv.viewing #cap{left:calc(50% - 300px)}.m-tv.viewing header{max-width:calc(100% - 640px)}.m-tv.viewing #timeline{transform:translateX(calc(-50% - 230px))}}
+@media(max-width:700px){.dopts{grid-template-columns:1fr;gap:10px}.dopts button{flex-direction:row;padding:14px 16px;text-align:left;align-items:center}.dopts svg{width:52px;height:40px;flex:none}.dopts b{font-size:22px}.dopts button>span{display:none}.dopts em{top:50%;transform:translateY(-50%)}}
 button{font:600 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;min-height:40px;padding:0 14px;border-radius:0;border:1px solid var(--line);background:rgba(9,13,26,.7);color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
 button:hover{border-color:var(--era);color:var(--era2)}
 button:active{background:rgba(242,236,223,.08)}
@@ -257,8 +306,11 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
     <button id="qBtn" type="button" aria-label="Image quality"><span class="lbl">Q·</span><span id="qTxt">Mid</span></button>
     <button id="snd" type="button" aria-pressed="true" aria-label="Sound"><span id="sndTxt">Sound on</span></button>
     <button id="rstBtn" type="button" aria-label="Reset to the opening page"><span>↺</span><span class="lbl">&nbsp;Reset</span></button>
+    <button id="devBtn" type="button" aria-label="Change device layout"><span>⧉</span><span class="lbl">&nbsp;Device</span></button>
   </div>
+  <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </header>
+<div id="menuSheet" class="panel" hidden></div>
 <div id="hint" class="panel"></div>
 <div id="help" class="panel"></div>
 <div id="tele" class="panel"><span>RA</span><b id="tRA">00h 00m</b><span>DEC</span><b id="tDE">+00° 00′</b><span>EPOCH</span><b id="tEP">J2026.9</b><span>FRAME</span><b id="tFT">16.6 ms</b></div>
@@ -303,7 +355,19 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
   </div>
 </aside>
 
-<section id="intro" class="modal open">
+<section id="device" class="modal open" aria-label="Choose your device">
+  <div class="dcard">
+    <p class="mono" style="color:var(--era)">Before we begin</p>
+    <h2>Where are you viewing from?</h2>
+    <p class="sub">The layout adapts to your screen. You can change this later.</p>
+    <div class="dopts">
+      <button type="button" data-mode="pc"><svg viewBox="0 0 64 48"><rect x="10" y="6" width="44" height="28" rx="2"/><path d="M4 40h56l-4-6H8z"/></svg><b>Laptop / PC</b><span>Keyboard &amp; mouse</span><em>Recommended</em></button>
+      <button type="button" data-mode="mobile"><svg viewBox="0 0 64 48"><rect x="22" y="3" width="20" height="42" rx="4"/><path d="M29 40h6"/></svg><b>Mobile</b><span>Phone or small tablet</span><em>Recommended</em></button>
+      <button type="button" data-mode="tv"><svg viewBox="0 0 64 48"><rect x="4" y="4" width="56" height="34" rx="2"/><path d="M22 45h20M32 38v7"/></svg><b>TV / Big screen</b><span>Smart board, projector, TV</span><em>Recommended</em></button>
+    </div>
+  </div>
+</section>
+<section id="intro" class="modal">
   <div class="card panel">
     <div class="copy">
       <div class="meta mono"><span>Catalogue Nº 01</span><span>3 epochs</span><span>5 objects</span><span>J1943 → J20··</span></div>
@@ -954,13 +1018,13 @@ function partCenter(s,id,out){bx3.makeEmpty();for(const m of s.parts[id].meshes)
 function partAt(cx,cy){if(viewI<0)return null;const s=ST[viewI];v2.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(v2,cam);const h=ray.intersectObjects(s.partMeshes,false)[0];return h?h.object.userData.part:null}
 function selectPart(id,quiet){const s=viewI>=0?ST[viewI]:null;SEL.id=s&&id&&s.parts[id]?id:null;
   document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===SEL.id));
-  if(!SEL.id){pcard.classList.remove('on');lead.classList.remove('on');if(!quiet&&s)sfx('whoosh',.6);return}
+  if(!SEL.id){pcard.classList.remove('on');lead.classList.remove('on');document.body.classList.remove('selp');if(!quiet&&s)sfx('whoosh',.6);return}
   const k=s.partList.indexOf(SEL.id),P2=PARTS[SEL.id];$('#pcN').textContent=`Component ${String(k+1).padStart(2,'0')} / ${String(s.partList.length).padStart(2,'0')} · ${s.cat}`;$('#pcT').textContent=P2[0];$('#pcD').textContent=P2[1];$('#pcK').textContent=P2[2]||'';
-  pcard.classList.add('on');lead.classList.add('on');s.U.uGl.value=.6;if(!quiet){if(!playBuf('pop',.8,1+Math.random()*.15))sfx('bloop');partCenter(s,SEL.id,tv);burst(tv,AREAS[s.a].acc||0xd9b86c,22,1.6,.03)}}
+  pcard.classList.add('on');lead.classList.add('on');document.body.classList.add('selp');s.U.uGl.value=.6;if(!quiet){if(!playBuf('pop',.8,1+Math.random()*.15))sfx('bloop');partCenter(s,SEL.id,tv);burst(tv,AREAS[s.a].acc||0xd9b86c,22,1.6,.03)}}
 function stepPart(d){if(viewI<0)return;const s=ST[viewI],L2=s.partList;if(!L2.length)return;const k=SEL.id?L2.indexOf(SEL.id):-1;selectPart(L2[(k+d+L2.length)%L2.length])}
 $('#pcP').onclick=()=>stepPart(-1);$('#pcF').onclick=()=>stepPart(1);$('#pcX').onclick=()=>selectPart(null);$('#pcX').textContent='All parts';
 function placeCard(){if(!SEL.id||viewI<0)return;const s=ST[viewI];partCenter(s,SEL.id,tv);tv.project(cam);const px=(tv.x*.5+.5)*innerWidth,py=(-tv.y*.5+.5)*innerHeight;
-  const W=330,x=24,y=Math.round(innerHeight*.3);if(pcard.style.left!==x+'px'){pcard.style.left=x+'px';pcard.style.top=y+'px'}const ex=x+W,ey=y+28;
+  const W=pcard.offsetWidth||330,x=24,y=Math.round(innerHeight*.3);if(pcard.style.left!==x+'px'){pcard.style.left=x+'px';pcard.style.top=y+'px'}const ex=x+W,ey=y+28;
   $('#leadL').setAttribute('x1',px);$('#leadL').setAttribute('y1',py);$('#leadL').setAttribute('x2',ex);$('#leadL').setAttribute('y2',ey);for(const c of ['#leadC','#leadD']){$(c).setAttribute('cx',px);$(c).setAttribute('cy',py)}}
 let hovM=false,hovEv=null;
 function hoverTick(){if(!hovEv||viewI<0)return;const e=hovEv;hovEv=null;const id=partAt(e.x,e.y);v2.set(e.x/innerWidth*2-1,-(e.y/innerHeight)*2+1);ray.setFromCamera(v2,cam);hovM=!!ray.intersectObjects(ST[viewI].allMeshes,false)[0];
@@ -978,20 +1042,34 @@ $('#prev').onclick=()=>openView((viewI+ST.length-1)%ST.length);
 $('#next').onclick=()=>openView((viewI+1)%ST.length);
 $('#close').onclick=closeView;
 function start(){started=true;$('#intro').classList.remove('open');showHint();introT=0;arrival('hall',null,true);if(!RM){cp.set(0,EYE+.5,6.8);lt.set(0,EYE-.1,-6);wbl=0}}
-function resetAll(){if(busy)return;busy=true;tourOn=false;$('#tourTxt').textContent='Tour';$('#bar').hidden=true;if(viewI>=0)closeView();voStop();selectPart(null,true);
+let MODE='pc';
+const detect=()=>{const w=Math.min(screen.width,screen.height),big=Math.max(innerWidth,innerHeight);return coarse&&w<760?'mobile':(/tv|smart-tv|googletv|appletv|hbbtv|crkey/i.test(navigator.userAgent)||big>=2400)?'tv':'pc'};
+function applyMode(m){MODE=m;const b=document.body;b.classList.remove('m-pc','m-mobile','m-tv');b.classList.add('m-'+m);try{localStorage.setItem('dialysis-mode',m)}catch(_){}
+  const hdr=$('header'),sheet=$('#menuSheet'),nav=$('nav'),acts=$('.acts');if(m==='mobile'){sheet.append(nav,acts)}else{hdr.insertBefore(acts,$('#menuBtn'));hdr.insertBefore(nav,acts);sheet.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}
+  setQuality(m==='mobile'?'mid':m==='tv'?'high':'mid');size();setTimeout(movePill,60);
+  $('#keys').innerHTML=(m==='mobile'||coarse?[['Left','Drag to walk'],['Right','Drag to look around'],['Tap','A model to study it, then a part to isolate it'],['Portals','Walk in, tap them, or use the timeline']]:[['<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>','Walk (hold <kbd>Shift</kbd> to run, <kbd>Space</kbd> to jump)'],['Drag','Look around'],['<kbd>E</kbd> / click','Study a model, then click a part to isolate it'],['Portals','Walk in, click them, or use the timeline']]).map(([a,b2])=>`<span>${a}</span><span>${b2}</span>`).join('')}
+function openDevice(){const rec=detect();let last=null;try{last=localStorage.getItem('dialysis-mode')}catch(_){}
+  document.querySelectorAll('.dopts button').forEach(x=>x.classList.toggle('rec',x.dataset.mode===rec));$('#intro').classList.remove('open');$('#device').classList.add('open');
+  setTimeout(()=>(document.querySelector(`.dopts [data-mode="${last||rec}"]`)||document.querySelector('.dopts button')).focus(),80)}
+document.querySelectorAll('.dopts button').forEach(x=>x.onclick=()=>{applyMode(x.dataset.mode);$('#device').classList.remove('open');$('#intro').classList.add('open');setTimeout(()=>$('#tourGo').focus(),80)});
+$('#menuBtn').onclick=()=>{const sh=$('#menuSheet'),o=sh.hidden;sh.hidden=!o;$('#menuBtn').setAttribute('aria-expanded',o);if(o)movePill()};
+document.addEventListener('click',e=>{const sh=$('#menuSheet');if(MODE==='mobile'&&!sh.hidden&&e.target.closest('#menuSheet button')&&!e.target.closest('#qBtn,#snd')){sh.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}});
+$('#devBtn').onclick=()=>{if(started)resetAll(true);else openDevice()};
+function resetAll(toDevice){if(busy)return;busy=true;tourOn=false;$('#tourTxt').textContent='Tour';$('#bar').hidden=true;if(viewI>=0)closeView();voStop();selectPart(null,true);
   seen.clear();document.querySelectorAll('#disc .dots i').forEach(e=>e.classList.remove('on'));$('#discN').textContent='0/'+ST.length;
   if(!playBuf('portal',.6))sfx('whoosh');const f=$('#fade');f.style.background='radial-gradient(circle at 50% 50%,#d9b86c 0%,#05060a 45%,#000 100%)';f.classList.add('on');
   setTimeout(()=>{for(const k in keys)keys[k]=false;jv.x=jv.y=0;AREAS[area].g.visible=false;area='hall';AREAS.hall.g.visible=true;S.background=HALLBG;S.fog=HAZE;
     pos.set(0,EYE,4.4);yaw=tYaw=0;pitch=tPitch=-.04;vel.x=vel.z=0;jy=0;jv2=0;cp.copy(pos);lt.set(0,EYE,0);wbl=1;arrT=-1;
     $('#where').textContent='';document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go==='hall'));eraUI('hall');setPad('hall');
     if(!RM)ST.forEach(s=>{if(s.a==='hall'){s.g.position.y=-1.5;s.top.scale.setScalar(.001);s.U.uRev.value=0}});portals.forEach(p=>{if(p.home==='hall')p.ot=RM?9:-99});
-    started=false;hintI=-1;hintP=null;showHint();walked=0;$('#help').classList.remove('gone');$('#intro').classList.add('open');
+    started=false;hintI=-1;hintP=null;showHint();walked=0;$('#help').classList.remove('gone');openDevice();
     requestAnimationFrame(()=>{f.classList.remove('on');busy=false;$('#tourGo').focus()})},RM?60:520)}
-$('#rstBtn').onclick=resetAll;
+$('#rstBtn').onclick=()=>resetAll();
 $('#enter').onclick=start;$('#tourGo').onclick=startTour;
 
 addEventListener('keydown',e=>{
-  if(!started){if(e.key==='Enter')start();return}
+  if(!started){if(e.key==='Enter'&&$('#intro').classList.contains('open')&&e.target.tagName!=='BUTTON')start();return}
+  if(e.key==='Enter'&&viewI<0&&e.target.tagName!=='BUTTON'){if(hintP)goArea(hintP,null,portals.find(q=>q.home===area&&q.to===hintP));else if(hintI>=0)openView(hintI);return}
   if(viewI>=0){if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();voToggle();return}if(e.key==='Escape'){if(SEL.id)selectPart(null);else closeView()}else if(e.key===']'||e.key==='.')stepPart(1);else if(e.key==='['||e.key===',')stepPart(-1);else if(e.key==='ArrowRight')$('#next').click();else if(e.key==='ArrowLeft')$('#prev').click();return}
   if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
   if(e.code==='KeyE'){if(hintP)goArea(hintP,null,portals.find(q=>q.home===area&&q.to===hintP));else if(hintI>=0)openView(hintI);return}
@@ -1029,7 +1107,7 @@ function loop(t){if(!running)return;const ms=t-last,dt=Math.min(.05,ms/1000);las
     yaw=damp(yaw,tYaw,16,dt);pitch=damp(pitch,tPitch,16,dt);wbl=Math.min(1,wbl+dt*.8);
     land=damp(land,0,6,dt);const want=V(pos.x,EYE+jy-land*.09+Math.sin(bob*2)*.022*bobAmt,pos.z),look=want.clone().add(dirV(yaw,pitch).multiplyScalar(10));
     if(wbl>=1||RM){cp.copy(want);lt.copy(look)}else{const k=1-Math.exp(-(2.5+wbl*wbl*40)*dt);cp.lerp(want,k);lt.lerp(look,k)}}
-  const fov=dive?104:viewI>=0?52:64;if(Math.abs(cam.fov-fov)>.05){cam.fov=RM?fov:damp(cam.fov,fov,dive?2.2:arrT>=0&&arrT<2?1.8:2.5,dt);cam.updateProjectionMatrix()}
+  const pf=innerHeight>innerWidth?1.22:1,fov=(dive?104:viewI>=0?52:64)*(dive?1:pf);if(Math.abs(cam.fov-fov)>.05){cam.fov=RM?fov:damp(cam.fov,fov,dive?2.2:arrT>=0&&arrT<2?1.8:2.5,dt);cam.updateProjectionMatrix()}
   cam.position.copy(cp);cam.lookAt(lt);
   const A=AREAS[area];for(const f of A.tk)f(clock,dt);
   if(arrT>=0&&arrT<4){arrT+=dt;const AA=AREAS[arrA];let j=0;for(const s of ST){if(s.a!==arrA)continue;const d=.3+j*.2;j++;
@@ -1060,7 +1138,7 @@ function capTick(){const on=viewI>=0&&(VO.st==='playing'||VO.st==='paused');let 
 
 const ready=document.fonts?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve();
 ready.then(()=>{texts.forEach(t=>{const {c,draw,w,h,sc}=t.userData;const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(sc,0,0,sc,0,0);draw(x,w,h);t.needsUpdate=true});
-  $('#lbar i').style.width='100%';for(const k in AREAS)AREAS[k].g.visible=true;R.compile(S,cam);for(const k in AREAS)AREAS[k].g.visible=k==='hall';requestAnimationFrame(loop);setTimeout(()=>$('#load').classList.add('gone'),350);eraUI('hall');$('#tourGo').focus()});
+  $('#lbar i').style.width='100%';for(const k in AREAS)AREAS[k].g.visible=true;R.compile(S,cam);for(const k in AREAS)AREAS[k].g.visible=k==='hall';requestAnimationFrame(loop);setTimeout(()=>$('#load').classList.add('gone'),350);eraUI('hall');applyMode((()=>{try{return localStorage.getItem('dialysis-mode')}catch(_){}})()||detect());openDevice()});
 $('#lbar i').style.width='70%';{const msgs=['CALIBRATING OPTICS','ALIGNING EPOCHS','MAPPING EVENT HORIZONS','CATALOGUING OBJECTS'];let k=0;const iv=setInterval(()=>{k++;const el=$('#lmsg');if(!el||$('#load').classList.contains('gone')){clearInterval(iv);return}el.textContent=msgs[k%msgs.length]},450)}
 }
 }
