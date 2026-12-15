@@ -215,13 +215,34 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#0a0d18}.ring b{position:relative;font:500 46px var(--serif)}
 .qres .qrow{justify-content:center}
 .quizon #timeline,.quizon #hint,.quizon #help,.quizon #cross{opacity:0!important;pointer-events:none}
+/* difficulty picker, timer, extreme mode */
+.qpick h2{font:500 40px/1.05 var(--serif);margin:6px 0 18px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lv button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:150px;padding:18px 16px;text-align:left;text-transform:none;letter-spacing:0;font:500 13px/1.4 var(--mono);white-space:normal;background:rgba(9,13,26,.85);transition:transform .25s,border-color .25s,box-shadow .25s}
+.lv button:hover,.lv button:focus-visible{transform:translateY(-4px)}
+.lv b{font:600 30px/1 var(--serif)}.lv span{color:var(--mute)}.lv .best{margin-top:auto;font:700 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:var(--mute)}
+.lv kbd{position:absolute;top:12px;right:12px}.lv em{position:absolute;bottom:10px;right:14px;font-style:normal;font-size:26px;opacity:.7}
+.lv-e{border-color:rgba(95,211,165,.45)}.lv-e b{color:#7fe3bb}.lv-e:hover{box-shadow:0 0 0 1px #5fd3a5,0 16px 40px rgba(95,211,165,.15)}
+.lv-h{border-color:rgba(232,176,82,.45)}.lv-h b{color:#f0bf6a}.lv-h:hover{box-shadow:0 0 0 1px #e8b052,0 16px 40px rgba(232,176,82,.15)}
+.lv-x{border-color:rgba(255,77,94,.5)}.lv-x b{color:#ff6b78}.lv-x:hover{box-shadow:0 0 0 1px #ff4d5e,0 16px 40px rgba(255,77,94,.22);animation:jit .25s steps(2) infinite}
+@keyframes jit{50%{transform:translate(1px,-5px) rotate(-.4deg)}}
+.lvtag{padding:3px 7px;border:1px solid currentColor}.lvtag[data-d=easy]{color:#7fe3bb}.lvtag[data-d=hard]{color:#f0bf6a}.lvtag[data-d=extreme]{color:#ff6b78}
+#qT{position:relative;height:6px;margin:-4px 0 16px;background:rgba(242,236,223,.1);overflow:hidden}#qT[hidden]{display:none}
+#qT i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5fd3a5,#e8b052);transform-origin:left;will-change:transform}
+#qT.low i{background:#ff4d5e;animation:blink .4s steps(2) infinite}@keyframes blink{50%{opacity:.4}}
+#qT b{display:none}
+.qx .qbox{border-top-color:#ff4d5e}.qx #qQ{animation:wob 2.6s ease-in-out infinite}
+@keyframes wob{25%{transform:rotate(-.5deg) translateX(-2px)}75%{transform:rotate(.5deg) translateX(2px)}}
+.qopts button.mv{animation:mv .35s cubic-bezier(.3,1.6,.5,1)}@keyframes mv{0%{transform:scale(.9);opacity:.4}}
+.qres.dead h2{color:#ff6b78}.qres.legend h2{font-size:64px;background:linear-gradient(90deg,#d9b86c,#fff3c4,#d9b86c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-mobile .lv{grid-template-columns:1fr}.m-mobile .lv button{min-height:0}.m-mobile .qpick h2{font-size:30px}
 /* answer effects */
 #qFx{position:fixed;inset:0;z-index:8;pointer-events:none;display:grid;place-items:center;overflow:hidden}
 #qFx .rays,#qFx .wave{position:absolute;left:50%;top:50%;opacity:0}
 #qFx,#qFx .rays,#qFx .wave,#qBig{will-change:transform,opacity}
 #qFx .rays{width:120vmax;height:120vmax;margin:-60vmax;background-size:100% 100%}
 #qFx .wave{width:40px;height:40px;margin:-20px;border-radius:50%;border:3px solid #5fd3a5}
-#qBig{position:relative;font:600 clamp(70px,14vw,180px)/1 var(--serif);letter-spacing:.02em;opacity:0}
+#qBig{position:relative;font:600 clamp(70px,14vw,180px)/1.05 var(--serif);letter-spacing:.02em;opacity:0;max-width:92vw;text-align:center;text-wrap:balance}
 #qFx.ok{background:radial-gradient(circle,rgba(95,211,165,.35),transparent 65%);animation:flash 1.4s ease-out forwards}
 #qFx.ok .rays{animation:rays 1.6s ease-out forwards}#qFx.ok .wave{animation:wave 1s ease-out forwards}
 #qFx.ok #qBig{color:#dfffee;text-shadow:0 0 24px rgba(95,211,165,.85);animation:slam 1.5s cubic-bezier(.2,1.6,.4,1) forwards}
@@ -414,8 +435,19 @@ header,#timeline,#hint,#help,#info,#pcard,#lead,#menuSheet{transition-property:o
 </div>
 <div id="cap" aria-hidden="true"></div>
 <section id="quiz" aria-live="polite" hidden>
+  <div class="qbox panel qpick" id="qPick" hidden>
+    <p class="mono" style="color:var(--era)">The quiz · Observatory IV</p>
+    <h2>Choose your difficulty</h2>
+    <div class="lv">
+      <button type="button" data-d="easy" class="lv-e"><kbd>1</kbd><b>Easy</b><span>Warm-up questions · no timer · explanations</span><i class="best"></i></button>
+      <button type="button" data-d="hard" class="lv-h"><kbd>2</kbd><b>Hard</b><span>Tricky details · 20-second timer</span><i class="best"></i></button>
+      <button type="button" data-d="extreme" class="lv-x"><kbd>3</kbd><b>Extreme</b><span>8 seconds · answers keep moving · one mistake and it’s over</span><i class="best"></i><em aria-hidden="true">☠</em></button>
+    </div>
+    <div class="row qrow"><button id="qPickX" type="button">Back to hallway</button></div>
+  </div>
   <div class="qbox panel" id="qBox">
-    <div class="qtop"><span class="mono" id="qN">Question 1 / 5</span><div class="qpips" id="qPips"><i></i><i></i><i></i><i></i><i></i></div><span class="mono" id="qS">Score 0</span><button id="qX" type="button" aria-label="Leave the quiz">✕</button></div>
+    <div class="qtop"><span class="mono lvtag" id="qLvl"></span><span class="mono" id="qN">Question 1 / 5</span><div class="qpips" id="qPips"><i></i><i></i><i></i><i></i><i></i></div><span class="mono" id="qS">Score 0</span><button id="qX" type="button" aria-label="Leave the quiz">✕</button></div>
+    <div id="qT" hidden><i></i><b></b></div>
     <h2 id="qQ"></h2>
     <div class="qopts" id="qO"></div>
     <p id="qE" hidden></p>
@@ -425,7 +457,7 @@ header,#timeline,#hint,#help,#info,#pcard,#lead,#menuSheet{transition-property:o
     <p class="mono" style="color:var(--era)">Quiz complete</p>
     <div class="ring" id="qRing"><b id="qRS">0/5</b></div>
     <h2 id="qRT"></h2><p id="qRD"></p>
-    <div class="row qrow"><button class="pri" id="qAgain" type="button">New quiz ↻</button><button id="qHome" type="button">Back to hallway</button></div>
+    <div class="row qrow"><button class="pri" id="qAgain" type="button">New quiz ↻</button><button id="qLvlBtn" type="button">Change level</button><button id="qHome" type="button">Back to hallway</button></div>
   </div>
 </section>
 <div id="qFx" aria-hidden="true"><div class="rays"></div><div class="wave"></div><b id="qBig"></b></div>
@@ -1139,7 +1171,7 @@ function goArea(to,then,portal){if(busy)return;if(QZ.on&&to!=='quiz')quizClose()
     AREAS[area].g.visible=false;area=to;AREAS[to].g.visible=true;S.background=AREAS[to].sky||HALLBG;S.fog=to==='hall'?HAZE:null;const sp=to==='hall'&&from!=='hall'?BACKTO[from]:SPAWN[to],o=AREAS[to].o;
     pos.set(o.x+sp.x,EYE,o.z+sp.z);yaw=tYaw=sp.yaw;pitch=tPitch=-.04;vel.x=vel.z=0;cp.set(pos.x,EYE,pos.z);lt.copy(cp).add(dirV(yaw,pitch).multiplyScalar(10));wbl=1;
     $('#where').textContent=AREAS[to].name;document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===to));eraUI(to);
-    setPad(to);hintI=-1;hintP=null;showHint();cool=1.4;arrival(to,from,!!then);if(then)then();if(to==='quiz'){setTimeout(()=>{if(area==='quiz'&&!QZ.on)quizStart()},RM?100:1400)}
+    setPad(to);hintI=-1;hintP=null;showHint();cool=1.4;arrival(to,from,!!then);if(then)then();if(to==='quiz'){setTimeout(()=>{if(area==='quiz'&&!QZ.on)quizPick()},RM?100:1400)}
     requestAnimationFrame(()=>requestAnimationFrame(()=>{f.classList.remove('on');busy=false}))};
   if(portal&&!RM&&viewI<0){portal.surf.updateMatrixWorld();dive={p:portal,t:0,from:cp.clone(),look:lt.clone()};portal.flash=1;tv.set(0,1.55,.3);portal.g.localToWorld(tv);burst(tv,new THREE.Color().setRGB(...AREAS[portal.area].c2),40,3.2,.05,0);setTimeout(()=>f.classList.add('on'),430);setTimeout(swap,900)}
   else{f.classList.add('on');setTimeout(swap,RM?60:480)}}
@@ -1260,35 +1292,79 @@ const QBANK=[
 ['Which of these do the kidneys keep in balance?',['Sodium, potassium, calcium and acid levels','Only sugar','Only oxygen','Only fat'],'They balance key salts and the body’s acid–base level.'],
 ['How many kidneys do most people have?',['Two','One','Three','Four'],'Most people have two kidneys, one on each side of the spine.'],
 ['What is the clean blood returned to the patient through?',['The venous line','The arterial line','The waste bottle','The concentrate jug'],'Cleaned blood returns through the venous (blue) line.']];
-const QZ={on:false,qs:[],i:0,score:0,lock:false,last:[]};
+const EASY=[0,2,3,5,6,8,11,12,15,18,21,23,24,25,26,27,32,33,34,37,38,41,43,44,45];
+const XBANK=[
+['Which arteriole is NARROWER?',['The efferent arteriole','The afferent arteriole','They are exactly the same','Neither, they are veins'],'The narrower efferent arteriole keeps the pressure high in the glomerulus.'],
+['How old was Kolff’s first patient to survive, in 1945?',['67','76','57','47'],'She was 67 years old.'],
+['Kolff built his drum kidney in which occupied country?',['The Netherlands','Belgium','Denmark','Norway'],'He built it in the occupied Netherlands.'],
+['Bowman’s capsule was described in…',['1842','1824','1852','1942'],'William Bowman described it in 1842.'],
+['The Scribner shunt arrived in…',['1960','1966','1956','1943'],'1960. The fistula followed in 1966.'],
+['The arteriovenous fistula for dialysis was introduced in…',['1966','1960','1943','1976'],'The fistula was introduced in 1966.'],
+['Roughly what fraction of filtered water is NOT taken back?',['About 1%','About 10%','About 0.1%','About 99%'],'About 99% is reabsorbed, so about 1% leaves.'],
+['Daily urine output is roughly…',['1–2 litres','180 litres','0.1–0.2 litres','10–20 litres'],'180 litres are filtered, but only 1–2 litres leave as urine.'],
+['Which hormone opens water channels in the collecting duct?',['ADH (antidiuretic hormone)','Aldosterone','Erythropoietin','Renin'],'ADH opens water channels. Aldosterone works on sodium.'],
+['Which of these is NOT made by the adrenal gland?',['Erythropoietin','Adrenaline','Cortisol','Aldosterone'],'Erythropoietin comes from the kidney itself.'],
+['Blood flow through a hemodialysis circuit is roughly…',['300–450 mL/min','500–800 mL/min','150–250 mL/min','30–45 mL/min'],'300–450 mL/min. 500–800 is the usual dialysate flow.'],
+['Which line returns blood to the patient?',['The venous line','The arterial line','Both lines at once','Neither, it goes to the drain'],'Blood leaves by the arterial line and returns by the venous line.'],
+['In a hollow-fibre dialyzer, the BLOOD flows…',['Inside the fibres','Around the outside of the fibres','Through the dialysate bottle','Only through the pump'],'Blood runs inside the fibres, dialysate around them.'],
+['In a hollow-fibre dialyzer, the DIALYSATE flows…',['Around the fibres, against the blood','Inside the fibres, with the blood','Inside the fibres, against the blood','It does not move'],'Dialysate flows around the fibres, in the opposite direction.'],
+['What did Georg Haas do?',['First human dialysis treatments, 1920s','Built the rotating drum','Invented the Teflon shunt','Described the capsule'],'Haas treated the first patients in Germany in the 1920s.'],
+['Which tube carries urine OUT of the bladder?',['The urethra','The ureter','The renal pelvis','The collecting duct'],'The ureter goes into the bladder, the urethra goes out.'],
+['Glucose in peritoneal dialysis fluid removes water by…',['Osmosis','Diffusion','A pump','Evaporation'],'Water is drawn out by osmosis.'],
+['Waste crosses a dialyzer membrane mainly by…',['Diffusion','Osmosis','Active transport','Evaporation'],'Waste moves by diffusion, from high to low concentration.'],
+['Roughly what share of the heart’s output goes to the kidneys?',['About 20–25%','About 5%','About 50%','About 2%'],'About a fifth to a quarter of cardiac output.'],
+['Which part sits directly between the calyces and the ureter?',['The renal pelvis','The renal cortex','The glomerulus','The loop of Henle'],'Calyces drain into the pelvis, which narrows into the ureter.'],
+['Which renal vein is longer?',['The left','The right','They are identical','There is only one'],'The left renal vein crosses in front of the aorta.'],
+['How long is a ureter, roughly?',['25–30 cm','5–10 cm','50–60 cm','1–2 cm'],'About 25–30 cm.'],
+['Where does the filtrate go FIRST?',['Bowman’s capsule','The proximal tubule','The loop of Henle','The collecting duct'],'Filtrate collects in Bowman’s capsule first.'],
+['Which comes straight AFTER the proximal tubule?',['The loop of Henle','The distal tubule','The collecting duct','Bowman’s capsule'],'Proximal tubule, then the loop of Henle, then the distal tubule.'],
+['Erythropoietin tells which organ to make red blood cells?',['The bone marrow','The liver','The spleen','The kidney'],'EPO is made by the kidney but acts on the bone marrow.'],
+['Kolff’s membrane was originally made for…',['Sausages','Surgical gloves','Photographic film','Tea bags'],'It was cellophane sausage casing.']];
+const LV2={easy:{name:'Easy',time:0,pool:()=>EASY.map(i=>QBANK[i])},hard:{name:'Hard',time:20,pool:()=>QBANK.filter((_,i)=>!EASY.includes(i))},extreme:{name:'Extreme',time:8,pool:()=>XBANK}};
+const TAUNTS=['Ouch.','The kidney is disappointed.','Filtered out.','Straight to the waste bottle.','Kolff would sigh.','Your nephrons felt that.','So close. Not really.','Dialysis can’t fix that.'];
+const QZ={on:false,qs:[],i:0,score:0,lock:false,last:{},diff:'easy',t0:0,tmr:0,mv:0,dead:false};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function quizStart(){const pool=shuf(QBANK.map((_,i)=>i).filter(i=>!QZ.last.includes(i)));const pick=pool.slice(0,5);QZ.last=pick;
-  QZ.qs=pick.map(i=>{const [q,opts,e]=QBANK[i];const o=shuf(opts.map((t,k)=>({t,ok:k===0})));return{q,o,e}});QZ.i=0;QZ.score=0;QZ.on=true;
-  $('#quiz').hidden=false;$('#qRes').hidden=true;$('#qBox').hidden=false;document.body.classList.add('quizon');document.querySelectorAll('#qPips i').forEach(p=>p.className='');$('#qS').textContent='Score 0';qRender();QC.spin=1;sfx('arrive')}
-function qRender(){const Q=QZ.qs[QZ.i];QZ.lock=false;$('#qN').textContent=`Question ${QZ.i+1} / 5`;document.querySelectorAll('#qPips i').forEach((p,k)=>{if(k===QZ.i)p.classList.add('cur')});
-  $('#qQ').textContent=Q.q;const O=$('#qO');O.textContent='';Q.o.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<kbd>${k+1}</kbd>`;b.append(o.t);b.onclick=()=>qAnswer(k);b.onpointerenter=()=>sfx('ui');O.append(b)});
-  $('#qE').hidden=true;$('#qNext').hidden=true;const box=$('#qBox');box.style.animation='none';void box.offsetWidth;box.style.animation='';setTimeout(()=>O.firstChild&&O.firstChild.focus({preventScroll:true}),50)}
+const best=(d,v)=>{try{if(v!==undefined){if(v>best(d))localStorage.setItem('dq-best-'+d,v);return}return +localStorage.getItem('dq-best-'+d)||0}catch(_){return 0}};
+function stopQ(){clearInterval(QZ.tmr);clearInterval(QZ.mv);QZ.tmr=QZ.mv=0}
+function quizPick(){QZ.on=true;stopQ();$('#quiz').hidden=false;$('#qPick').hidden=false;$('#qBox').hidden=true;$('#qRes').hidden=true;document.body.classList.add('quizon');document.body.classList.remove('qx');
+  document.querySelectorAll('#qPick [data-d]').forEach(b=>{b.querySelector('.best').textContent='Best '+best(b.dataset.d)+' / 5'});const P=$('#qPick');P.style.animation='none';void P.offsetWidth;P.style.animation='';setTimeout(()=>$('#qPick [data-d=easy]').focus({preventScroll:true}),60)}
+function quizStart(d){QZ.diff=d||QZ.diff;const L=LV2[QZ.diff],P=L.pool(),last=QZ.last[QZ.diff]||[];const pick=shuf(P.map((_,i)=>i).filter(i=>!last.includes(i))).slice(0,5);QZ.last[QZ.diff]=pick;
+  QZ.qs=pick.map(i=>{const [q,opts,e]=P[i];return{q,o:shuf(opts.map(t=>({t,ok:t===opts[0]}))),e}});QZ.i=0;QZ.score=0;QZ.on=true;QZ.dead=false;
+  $('#quiz').hidden=false;$('#qPick').hidden=true;$('#qRes').hidden=true;$('#qBox').hidden=false;document.body.classList.add('quizon');document.body.classList.toggle('qx',QZ.diff==='extreme');
+  const tag=$('#qLvl');tag.textContent=L.name;tag.dataset.d=QZ.diff;document.querySelectorAll('#qPips i').forEach(p=>p.className='');$('#qS').textContent='Score 0';qRender();QC.spin=1;
+  if(QZ.diff==='extreme'){sfx('buzz');QC.err=.8;shake(.2)}else sfx('arrive')}
+function relabel(){[...$('#qO').children].forEach((b,n)=>{b.querySelector('kbd').textContent=n+1})}
+function qRender(){stopQ();const Q=QZ.qs[QZ.i],L=LV2[QZ.diff];QZ.lock=false;$('#qN').textContent=`Question ${QZ.i+1} / 5`;document.querySelectorAll('#qPips i').forEach((p,k)=>{if(k===QZ.i)p.classList.add('cur')});
+  $('#qQ').textContent=Q.q;const O=$('#qO');O.textContent='';Q.o.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.innerHTML='<kbd></kbd>';b.append(o.t);b.onclick=()=>qAnswer(k);b.onpointerenter=()=>sfx('ui');O.append(b)});relabel();
+  $('#qE').hidden=true;$('#qNext').hidden=true;const box=$('#qBox');box.style.animation='none';void box.offsetWidth;box.style.animation='';setTimeout(()=>O.firstChild&&O.firstChild.focus({preventScroll:true}),50);
+  const T=$('#qT');T.hidden=!L.time;T.classList.remove('low');if(L.time){const bar=T.querySelector('i');bar.style.transform='scaleX(1)';QZ.t0=performance.now();let lastS=L.time;
+    QZ.tmr=setInterval(()=>{const left=L.time-(performance.now()-QZ.t0)/1000;bar.style.transform=`scaleX(${Math.max(0,left/L.time)})`;if(left<=3)T.classList.add('low');const sec=Math.ceil(left);if(sec<lastS&&sec<=3&&sec>0){lastS=sec;sfx('hover')}if(left<=0)qAnswer(-1)},50)}
+  if(QZ.diff==='extreme'&&!RM)QZ.mv=setInterval(()=>{if(QZ.lock)return;const kids=shuf([...O.children]);kids.forEach(b=>{O.append(b);b.classList.remove('mv');void b.offsetWidth;b.classList.add('mv')});relabel();sfx('ui')},2500)}
 (()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),g=x.createRadialGradient(256,256,0,256,256,256);g.addColorStop(0,'rgba(95,211,165,.55)');g.addColorStop(.6,'rgba(95,211,165,.12)');g.addColorStop(1,'rgba(95,211,165,0)');x.fillStyle=g;
   for(let a=0;a<360;a+=18){x.beginPath();x.moveTo(256,256);x.arc(256,256,256,a*Math.PI/180,(a+6)*Math.PI/180);x.closePath();x.fill()}document.querySelector('#qFx .rays').style.backgroundImage=`url(${c.toDataURL()})`})();
-function qFx(kind,word){const fx=$('#qFx');fx.className='';void fx.offsetWidth;$('#qBig').textContent=word;fx.className=kind;clearTimeout(qFx.t);qFx.t=setTimeout(()=>fx.className='',1700)}
-function qAnswer(k){if(QZ.lock)return;QZ.lock=true;const Q=QZ.qs[QZ.i],bs=[...document.querySelectorAll('#qO button')];bs.forEach(b=>b.disabled=true);const good=Q.o[k].ok,ci=Q.o.findIndex(o=>o.ok),pip=document.querySelectorAll('#qPips i')[QZ.i];pip.classList.remove('cur');
+function qFx(kind,word){const fx=$('#qFx');fx.className='';void fx.offsetWidth;const qb=$('#qBig');qb.textContent=word;qb.style.fontSize=word.length>12?'clamp(34px,6vw,84px)':'';fx.className=kind;clearTimeout(qFx.t);qFx.t=setTimeout(()=>fx.className='',1700)}
+function qAnswer(k){if(QZ.lock)return;QZ.lock=true;stopQ();const Q=QZ.qs[QZ.i],byK=j=>$('#qO').querySelector(`[data-k="${j}"]`),bs=[...document.querySelectorAll('#qO button')];bs.forEach(b=>b.disabled=true);
+  const good=k>=0&&Q.o[k].ok,ci=Q.o.findIndex(o=>o.ok),pip=document.querySelectorAll('#qPips i')[QZ.i],X=QZ.diff==='extreme';pip.classList.remove('cur');
   tv.set(0,2.25,1.2).add(AREAS.quiz.o);
-  if(good){QZ.score++;bs[k].classList.add('ok');pip.classList.add('ok');bs.forEach((b,j)=>{if(j!==k)b.classList.add('dim')});const sEl=$('#qS');sEl.textContent='Score '+QZ.score;sEl.classList.remove('bump');void sEl.offsetWidth;sEl.classList.add('bump');
-    qFx('ok',['Correct!','Brilliant!','Spot on!','Nailed it!','Excellent!'][Math.random()*5|0]);QC.pulse=1;QC.spin=1;QC.waveT=0;
-    const bp=tv.clone();[0x5fd3a5,0xd9b86c,0xffffff].forEach((c,k)=>setTimeout(()=>burst(bp,c,24,4.2,.06),k*60));if(!RM)setTimeout(confettiSmall,120);sfx('discover');setTimeout(()=>playBuf('pop',.9,1.25)||sfx('pop'),80);shake(.15)}
-  else{bs[k].classList.add('bad');bs[ci].classList.add('ok');pip.classList.add('bad');bs.forEach((b,j)=>{if(j!==k&&j!==ci)b.classList.add('dim')});qFx('bad','Wrong');QC.err=1.2;
-    const bp2=tv.clone();setTimeout(()=>burst(bp2,0xff4d5e,36,3,.05,-.5),40);sfx('buzz');document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),520);shake(.35)}
-  const e=$('#qE');e.textContent=(good?'✓ ':'✗ The answer is “'+Q.o[ci].t+'”. ')+Q.e;e.hidden=false;const nb=$('#qNext');nb.textContent=QZ.i<4?'Next question →':'See my score →';nb.hidden=false;setTimeout(()=>nb.focus({preventScroll:true}),400)}
-function qNext(){if(!QZ.lock)return;QZ.i++;if(QZ.i<5)qRender();else qResults()}
-function qResults(){const s2=QZ.score;$('#qBox').hidden=true;const R2=$('#qRes');R2.hidden=false;R2.style.animation='none';void R2.offsetWidth;R2.style.animation='';
+  if(good){QZ.score++;byK(k).classList.add('ok');pip.classList.add('ok');bs.forEach(b=>{if(+b.dataset.k!==k)b.classList.add('dim')});const sEl=$('#qS');sEl.textContent='Score '+QZ.score;sEl.classList.remove('bump');void sEl.offsetWidth;sEl.classList.add('bump');
+    qFx('ok',X?['Survived!','Unreal!','How?!','Genius!'][Math.random()*4|0]:['Correct!','Brilliant!','Spot on!','Nailed it!','Excellent!'][Math.random()*5|0]);QC.pulse=1;QC.spin=1;QC.waveT=0;
+    const bp=tv.clone();[0x5fd3a5,0xd9b86c,0xffffff].forEach((c,j)=>setTimeout(()=>burst(bp,c,24,4.2,.06),j*60));if(!RM)setTimeout(confettiSmall,120);sfx('discover');setTimeout(()=>playBuf('pop',.9,1.25)||sfx('pop'),80);shake(.15)}
+  else{if(k>=0)byK(k).classList.add('bad');byK(ci).classList.add('ok');pip.classList.add('bad');bs.forEach(b=>{const j=+b.dataset.k;if(j!==k&&j!==ci)b.classList.add('dim')});
+    qFx('bad',k<0?'Time’s up':X?TAUNTS[Math.random()*TAUNTS.length|0]:'Wrong');QC.err=1.2;if(X)QZ.dead=true;
+    const bp2=tv.clone();setTimeout(()=>burst(bp2,0xff4d5e,36,3,.05,-.5),40);sfx('buzz');document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),520);shake(X?.6:.35)}
+  const e=$('#qE');e.textContent=(good?'✓ ':(k<0?'⏱ Too slow. ':'✗ ')+'The answer is “'+Q.o[ci].t+'”. ')+Q.e;e.hidden=false;const nb=$('#qNext');nb.textContent=QZ.dead?'See the damage →':QZ.i<4?'Next question →':'See my score →';nb.hidden=false;setTimeout(()=>nb.focus({preventScroll:true}),400)}
+function qNext(){if(!QZ.lock)return;if(QZ.dead){qResults();return}QZ.i++;if(QZ.i<5)qRender();else qResults()}
+function qResults(){stopQ();const s2=QZ.score,X=QZ.diff==='extreme';best(QZ.diff,s2);$('#qBox').hidden=true;const R2=$('#qRes');R2.hidden=false;R2.classList.toggle('dead',QZ.dead);R2.classList.toggle('legend',X&&s2===5);R2.style.animation='none';void R2.offsetWidth;R2.style.animation='';
   $('#qRS').textContent=s2+'/5';const ring=$('#qRing');ring.style.setProperty('--p',0);requestAnimationFrame(()=>{let p=0;const target=s2*20,iv=setInterval(()=>{p=Math.min(target,p+2);ring.style.setProperty('--p',p);if(p>=target)clearInterval(iv)},16)});
-  const [t,d]=s2===5?['Perfect score!','You’re a dialysis expert. Every answer right.']:s2===4?['Excellent!','Just one slipped past you.']:s2===3?['Good job!','You know the basics well.']:s2===2?['Not bad','Explore the exhibits and try again.']:['Keep exploring','Walk the portals, then take a new quiz.'];
-  $('#qRT').textContent=t;$('#qRD').textContent=d;if(s2>=3){confetti();sfx('fanfare')}else sfx('chime');QC.pulse=1;QC.spin=1;QC.waveT=0;setTimeout(()=>$('#qAgain').focus({preventScroll:true}),300)}
-function quizClose(){QZ.on=false;$('#quiz').hidden=true;document.body.classList.remove('quizon')}
+  const [t,d]=QZ.dead?['Game over','You survived '+s2+' of 5. '+TAUNTS[Math.random()*TAUNTS.length|0]+' Try again?']:X&&s2===5?['LEGEND','Five out of five on Extreme. Nobody does that. You did.']:s2===5?['Perfect score!','Every answer right. Ready for '+(QZ.diff==='easy'?'Hard':'Extreme')+'?']:s2===4?['Excellent!','Just one slipped past you.']:s2===3?['Good job!','You know the basics well.']:s2===2?['Not bad','Explore the exhibits and try again.']:['Keep exploring','Walk the portals, then take a new quiz.'];
+  $('#qRT').textContent=t;$('#qRD').textContent=d;$('#qAgain').textContent=QZ.dead?'Try again ↻':'New quiz ↻';
+  if(X&&s2===5){qFx('ok','LEGEND');confetti();setTimeout(confetti,700);sfx('fanfare');setTimeout(()=>sfx('fanfare'),900)}else if(s2>=3&&!QZ.dead){confetti();sfx('fanfare')}else sfx(QZ.dead?'buzz':'chime');
+  QC.pulse=1;QC.spin=1;QC.waveT=0;setTimeout(()=>$('#qAgain').focus({preventScroll:true}),300)}
+function quizClose(){stopQ();QZ.on=false;$('#quiz').hidden=true;document.body.classList.remove('quizon','qx')}
 function confettiSmall(){if(RM)return;if(fxc.width!==innerWidth||fxc.height!==innerHeight){fxc.width=innerWidth;fxc.height=innerHeight}const cols=['#5fd3a5','#d9b86c','#f2ecdf','#6f9cff','#b79cff'];
   for(let i=0;i<70;i++)conf.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*16,vy:-5-Math.random()*11,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:6+Math.random()*7,h:3+Math.random()*5,c:cols[i%cols.length],t:0});if(!confOn){confOn=true;requestAnimationFrame(confStep)}}
 let shakeA=0;function shake(a){if(!RM)shakeA=Math.max(shakeA,a)}
-$('#qNext').onclick=qNext;$('#qAgain').onclick=()=>{quizStart()};$('#qHome').onclick=()=>{quizClose();goArea('hall')};$('#qX').onclick=()=>{quizClose();goArea('hall')};
+$('#qNext').onclick=qNext;$('#qAgain').onclick=()=>{quizStart(QZ.diff)};$('#qLvlBtn').onclick=quizPick;$('#qPickX').onclick=()=>{quizClose();goArea('hall')};document.querySelectorAll('#qPick [data-d]').forEach(b=>{b.onclick=()=>quizStart(b.dataset.d);b.onpointerenter=()=>sfx('ui')});$('#qHome').onclick=()=>{quizClose();goArea('hall')};$('#qX').onclick=()=>{quizClose();goArea('hall')};
 function resetAll(toDevice){if(busy)return;quizClose();busy=true;tourOn=false;$('#tourTxt').textContent='Tour';$('#bar').hidden=true;if(viewI>=0)closeView();voStop();selectPart(null,true);
   seen.clear();document.querySelectorAll('#disc .dots i').forEach(e=>e.classList.remove('on'));$('#discN').textContent='0/'+ST.length;
   if(!playBuf('portal',.6))sfx('whoosh');const f=$('#fade');f.style.background='radial-gradient(circle at 50% 50%,#d9b86c 0%,#05060a 45%,#000 100%)';f.classList.add('on');
@@ -1303,7 +1379,7 @@ $('#enter').onclick=start;$('#tourGo').onclick=startTour;
 
 addEventListener('keydown',e=>{
   if(!started){if(e.key==='Enter'&&$('#intro').classList.contains('open')&&e.target.tagName!=='BUTTON')start();return}
-  if(QZ.on){if(/^[1-4]$/.test(e.key)&&!$('#qBox').hidden){qAnswer(+e.key-1);e.preventDefault()}else if(e.key==='Escape'){quizClose();goArea('hall')}return}
+  if(QZ.on){if(/^[1-3]$/.test(e.key)&&!$('#qPick').hidden){quizStart(['easy','hard','extreme'][+e.key-1]);e.preventDefault()}else if(/^[1-4]$/.test(e.key)&&!$('#qBox').hidden){const b=$('#qO').children[+e.key-1];if(b)qAnswer(+b.dataset.k);e.preventDefault()}else if(e.key==='Escape'){quizClose();goArea('hall')}return}
   if(e.key==='Enter'&&viewI<0&&e.target.tagName!=='BUTTON'){if(hintP)goArea(hintP,null,portals.find(q=>q.home===area&&q.to===hintP));else if(hintI>=0)openView(hintI);return}
   if(viewI>=0){if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();voToggle();return}if(e.key==='Escape'){if(document.body.classList.contains('cine'))showUI=true;else if(SEL.id)selectPart(null);else closeView()}else if(e.key===']'||e.key==='.')stepPart(1);else if(e.key==='['||e.key===',')stepPart(-1);else if(e.key==='ArrowRight')$('#next').click();else if(e.key==='ArrowLeft')$('#prev').click();return}
   if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
