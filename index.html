@@ -70,7 +70,10 @@ nav button[aria-current=true] em{color:var(--era)}
 .dopts em{display:none;position:absolute;top:10px;right:10px;font:700 9px var(--mono);letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#0a0d18;background:var(--era);padding:3px 7px}
 .dopts button.rec{border-color:var(--era)}.dopts button.rec em{display:block}
 /* ---------- MOBILE LAYOUT ---------- */
-.m-mobile #menuBtn{display:inline-flex}
+#menuBtn{display:inline-flex}
+.m-pc #menuSheet,.m-tv #menuSheet{left:18px;right:auto;top:78px;width:420px}
+.m-tv #menuSheet{zoom:1.35;top:70px}
+.m-pc header>#tourBtn,.m-tv header>#tourBtn{order:0}
 .m-mobile header{top:10px;left:10px;right:10px;max-width:none;gap:10px;justify-content:space-between;flex-wrap:nowrap}
 .m-mobile header .brand .t{display:block!important}.m-mobile h1{font-size:20px}.m-mobile .sig{width:32px;height:32px}
 .m-mobile #tele,.m-mobile #tape,.m-mobile #frame,.m-mobile #help,.m-mobile #grain{display:none!important}
@@ -621,7 +624,7 @@ const H=AREAS.hall.g,HW=3,HL0=6,HL1=-28;
  const fl=canvasTex(256,2048,(x,w,h)=>{x.fillStyle='#0a0d18';x.fillRect(0,0,w,h);for(let i=0;i<2500;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.03})`;x.fillRect(Math.random()*w,Math.random()*h,2,2)}
    x.strokeStyle=B1+'.13)';x.lineWidth=1;for(let y=0;y<h;y+=64){x.beginPath();x.moveTo(0,y+.5);x.lineTo(w,y+.5);x.stroke()}for(let X=0;X<=w;X+=32){x.beginPath();x.moveTo(X+.5,0);x.lineTo(X+.5,h);x.stroke()}
    x.strokeStyle=B1+'.55)';x.beginPath();x.moveTo(w/2,0);x.lineTo(w/2,h);x.stroke();for(let y=0;y<h;y+=16){const k=y%64?4:y%128?8:14;x.beginPath();x.moveTo(w/2-k,y+.5);x.lineTo(w/2+k,y+.5);x.stroke()}
-   x.fillStyle=B1+'.3)';x.font='6px Manrope, sans-serif';for(let y=128;y<h;y+=128)x.fillText(`δ ${y/128*5-40>0?'+':''}${y/128*5-40}°`,w/2+16,y+2)},2);
+   },2);
  fl.wrapT=THREE.RepeatWrapping;
  const f=mesh(new THREE.PlaneGeometry(HW*2,HL0-HL1),new THREE.MeshPhongMaterial({map:fl,color:0xffffff,specular:0x2a2620,shininess:70}),H,0,0,(HL0+HL1)/2);f.rotation.x=-Math.PI/2;
  const chart=(x,w,h)=>{x.fillStyle='#0b1022';x.fillRect(0,0,w,h);const R=(a,b)=>a+Math.random()*(b-a);
@@ -629,8 +632,8 @@ const H=AREAS.hall.g,HW=3,HL0=6,HL1=-28;
    x.strokeStyle=B1+'.18)';x.lineWidth=1;for(let k=0;k<3;k++){x.beginPath();x.ellipse(R(.2,.8)*w,R(.3,.6)*h,R(90,260),R(30,90),R(0,3),0,7);x.stroke()}
    x.setLineDash([2,5]);x.strokeStyle='rgba(242,236,223,.22)';for(let k=0;k<4;k++){x.beginPath();let px=R(0,w),py=R(20,h*.7);x.moveTo(px,py);for(let j=0;j<4;j++){px+=R(-90,90);py+=R(-50,50);x.lineTo(px,py);x.stroke();x.fillStyle='rgba(242,236,223,.8)';x.fillRect(px-1.5,py-1.5,3,3)}}x.setLineDash([]);
    x.strokeStyle=B1+'.5)';x.beginPath();x.moveTo(0,h*.78+.5);x.lineTo(w,h*.78+.5);x.stroke();for(let X=0;X<=w;X+=16){const k=X%128?4:X%64?7:12;x.beginPath();x.moveTo(X+.5,h*.78);x.lineTo(X+.5,h*.78-k);x.stroke()}
-   x.fillStyle=B1+'.6)';x.font='11px Manrope, sans-serif';for(let X=0;X<w;X+=128)x.fillText(`RA ${String(Math.round(X/128*3)).padStart(2,'0')}h`,X+4,h*.78+16);
-   x.fillStyle='rgba(242,236,223,.3)';x.font='italic 22px "Cormorant Garamond", serif';['α Ren','β Neph','γ Glom','δ Ureter'].forEach((t,i)=>x.fillText(t,R(20,w-120),R(40,h*.6)))};
+   
+   };
  const wt=canvasTex(1024,512,chart,2);texts.push(wt);wt.wrapS=THREE.RepeatWrapping;wt.repeat.set((HL0-HL1)/8,1);
  const wm=new THREE.MeshLambertMaterial({map:wt});
  const wl=mesh(new THREE.PlaneGeometry(HL0-HL1,4),wm,H,-HW,2,(HL0+HL1)/2);wl.rotation.y=Math.PI/2;
@@ -651,7 +654,14 @@ makePortal(H,0,HL1+.03,0,'future','future','hall');
 makePortal(H,-HW+.03,-21,Math.PI/2,'quiz','quiz','hall');
 function sign(p,a,x,y,z,ry,w=2.8){const A=AREAS[a],ac='#'+A.acc.toString(16).padStart(6,'0'),num={past:'I',present:'II',future:'III',quiz:'IV'}[a];
   textPlane(w,.62,896,(g,W,Hh)=>{g.textAlign='center';g.fillStyle=ac;g.font='700 26px Manrope, sans-serif';g.fillText(`OBS. ${num}  ·  EVENT HORIZON`,W/2,34);g.font='500 120px \"Cormorant Garamond", serif';g.fillText(A.title,W/2,140);g.fillStyle='rgba(242,236,223,.6)';g.font='400 26px Manrope, sans-serif';g.fillText(A.sub.toUpperCase(),W/2,186)},p,x,y,z,ry)}
-sign(H,'past',-HW+.02,3.55,-9,Math.PI/2);sign(H,'present',HW-.02,3.55,-17,-Math.PI/2);sign(H,'future',0,3.55,HL1+.02,0);sign(H,'quiz',-HW+.02,3.55,-21,Math.PI/2);
+const PL={past:['I','The Past','1943 · Kolff’s rotating drum'],present:['II','The Present','Today · Hemodialysis machine'],future:['III','The Future','Tomorrow · Portable purifier'],quiz:['IV','The Quiz','5 questions · Test yourself'],hall:['↩','Return','Back to the hallway']};
+function portalSign(p,to,col,x,y,z,sc=1){const ac='#'+col.toString(16).padStart(6,'0'),[n,t,sub]=PL[to];const tex=canvasTex(1024,330,(g,W,Hh)=>{g.fillStyle='rgba(6,9,20,.86)';g.fillRect(0,0,W,Hh);g.strokeStyle=ac;g.lineWidth=4;g.strokeRect(2,2,W-4,Hh-4);g.fillStyle=ac;g.fillRect(0,0,W,10);
+    g.textAlign='center';g.font='700 34px Manrope, sans-serif';g.fillText((to==='hall'?'PORTAL':'PORTAL  '+n).split('').join(String.fromCharCode(8202)),W/2,70);g.fillStyle='#f6f1e6';g.font='600 124px "Cormorant Garamond", serif';g.fillText(t,W/2,182);g.fillStyle='rgba(242,236,223,.92)';g.font='600 52px Manrope, sans-serif';g.fillText(sub,W/2,272)},2);texts.push(tex);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,fog:false,transparent:true,depthWrite:false}));sp.scale.set(2.6*sc,.84*sc,1);sp.position.set(x,y,z);sp.renderOrder=5;p.add(sp);return sp}
+function chevrons(p,col,x,z,ry){const ac='#'+col.toString(16).padStart(6,'0');const tex=canvasTex(256,512,(g,W,Hh)=>{g.strokeStyle=ac;g.lineWidth=16;g.lineCap='round';g.lineJoin='round';for(let k=0;k<3;k++){const y=90+k*150;g.globalAlpha=.35+k*.3;g.beginPath();g.moveTo(40,y+60);g.lineTo(W/2,y);g.lineTo(W-40,y+60);g.stroke()}},1);
+  const m=mesh(new THREE.PlaneGeometry(.9,1.8),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}),p,x,.02,z);m.rotation.set(-Math.PI/2,0,ry);return m}
+portalSign(H,'past',AREAS.past.acc,-HW+.95,3.45,-9);portalSign(H,'present',AREAS.present.acc,HW-.95,3.45,-17);portalSign(H,'future',AREAS.future.acc,0,3.55,HL1+.9);portalSign(H,'quiz',AREAS.quiz.acc,-HW+.95,3.45,-21);
+chevrons(H,AREAS.past.acc,-HW+1.3,-9,Math.PI/2);chevrons(H,AREAS.present.acc,HW-1.3,-17,-Math.PI/2);chevrons(H,AREAS.future.acc,0,HL1+1.4,0);chevrons(H,AREAS.quiz.acc,-HW+1.3,-21,Math.PI/2);
 textPlane(4.6,.9,1024,(g,W,Hh)=>{g.textAlign='center';g.fillStyle='#f2ecdf';g.font='500 96px \"Cormorant Garamond", serif';g.fillText('Kidney dialysis',W/2,88);g.fillStyle='#d9b86c';g.font='500 26px Manrope, sans-serif';g.fillText('CATALOGUE Nº 01  ·  START WITH THE KIDNEY',W/2,150)},H,0,3.2,HL0-.02,Math.PI);
 
 /* ---------- era galleries: gradient sky, floating platform ---------- */
@@ -693,7 +703,7 @@ void main(){vec3 d=normalize(vp);float f=fb(d*2.2+vec3(t*.004,0.,0.));float f2=f
     const moon=mesh(new THREE.SphereGeometry(rad*.18,24,16),L(0x8c877b),pg);fl.push([pg,pl,halo,moon,rad,Math.random()*6,pg.position.y])});
   A.tk.push(t=>{for(const [pg,pl,halo,moon,rad,o,y] of fl){pl.rotation.y=t*.05+o;pg.position.y=y+Math.sin(t*.2+o)*.4;halo.lookAt(cam.position);moon.position.set(Math.cos(t*.35+o)*rad*2.1,Math.sin(t*.35+o)*rad*.5,Math.sin(t*.35+o)*rad*2.1)}});
   makePortal(g,0,8.3,Math.PI,'hall',k,k);
-  textPlane(2.6,.5,768,(x,W,Hh)=>{x.textAlign='center';x.fillStyle='#f2ecdf';x.font='500 70px \"Cormorant Garamond", serif';x.fillText('Return to the hallway',W/2,80);x.fillStyle=acx;x.font='500 22px Manrope, sans-serif';x.fillText('OBS. 00  ·  EVENT HORIZON',W/2,124)},g,0,3.6,8.25,Math.PI);
+  portalSign(g,'hall',A.acc,0,3.75,7.6,1);chevrons(g,A.acc,0,6.9,Math.PI);
   const ac='#'+A.acc.toString(16).padStart(6,'0');
   A.big=textPlane(8,2,1600,(x,W,Hh)=>{x.textAlign='center';x.fillStyle=ac;x.font='500 330px \"Cormorant Garamond", serif';x.fillText(A.title,W/2,290);x.fillStyle='rgba(242,236,223,.75)';x.font='500 40px Manrope, sans-serif';x.fillText(A.sub.toUpperCase(),W/2,375)},g,0,6,-7);
   A.motes=null;const motes=new THREE.InstancedMesh(SPH,new THREE.MeshBasicMaterial({color:A.acc,transparent:true,opacity:.35}),14);g.add(motes);
@@ -1118,7 +1128,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(!started)sta
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
 function hitAt(nx,ny,max){v2.set(nx,ny);ray.setFromCamera(v2,cam);const h=ray.intersectObjects(AREAS[area].hits)[0];if(!h||h.distance>(h.object.userData.portal?max*3:max))return null;return h.object.userData.portal?{p:h.object.userData.portal}:{i:h.object.userData.i}}
 function showHint(){const el=$('#hint');if((hintI<0&&!hintP)||!started||viewI>=0){el.classList.remove('on');return}
-  el.textContent='';const b=document.createElement('b');b.textContent=hintP?(hintP==='hall'?'Back to the hallway':'Portal to the '+AREAS[hintP].title.toLowerCase()):ST[hintI].title;
+  el.textContent='';const b=document.createElement('b');b.textContent=hintP?(hintP==='hall'?'Return to the hallway':'Enter '+PL[hintP][1]+' — '+PL[hintP][2].split(' · ')[1]):ST[hintI].title;
   el.append(b);const sp=document.createElement('span');sp.innerHTML=coarse?(hintP?'tap or walk in':'tap to study'):(hintP?'<kbd>E</kbd> or walk in':'<kbd>E</kbd> or click to study');el.append(sp);el.classList.add('on')}
 
 /* ---------- camera ---------- */
@@ -1164,11 +1174,11 @@ $('#tourBtn').onclick=()=>{if(tourOn){tourOn=false;voStop();$('#bar').hidden=tru
 $('#prev').onclick=()=>openView((viewI+ST.length-1)%ST.length);
 $('#next').onclick=()=>openView((viewI+1)%ST.length);
 $('#close').onclick=closeView;
-function start(){started=true;$('#intro').classList.remove('open');showHint();introT=0;arrival('hall',null,true);if(!RM){cp.set(0,EYE+.5,6.8);lt.set(0,EYE-.1,-6);wbl=0}}
+function start(){started=true;clearTimeout(start.t);start.t=setTimeout(()=>$('#help').classList.add('gone'),7000);$('#intro').classList.remove('open');showHint();introT=0;arrival('hall',null,true);if(!RM){cp.set(0,EYE+.5,6.8);lt.set(0,EYE-.1,-6);wbl=0}}
 let MODE='pc';
 const detect=()=>{const w=Math.min(screen.width,screen.height),big=Math.max(innerWidth,innerHeight);return coarse&&w<760?'mobile':(/tv|smart-tv|googletv|appletv|hbbtv|crkey/i.test(navigator.userAgent)||big>=2400)?'tv':'pc'};
 function applyMode(m){MODE=m;const b=document.body;b.classList.remove('m-pc','m-mobile','m-tv');b.classList.add('m-'+m);try{localStorage.setItem('dialysis-mode',m)}catch(_){}
-  const hdr=$('header'),sheet=$('#menuSheet'),nav=$('nav'),acts=$('.acts');if(m==='mobile'){sheet.append(nav,acts)}else{hdr.insertBefore(acts,$('#menuBtn'));hdr.insertBefore(nav,acts);sheet.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}
+  const hdr=$('header'),sheet=$('#menuSheet'),nav=$('nav'),acts=$('.acts');const tb=$('#tourBtn');sheet.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false');if(m==='mobile'){acts.prepend(tb);sheet.append(nav,acts)}else{hdr.insertBefore(nav,$('#menuBtn'));hdr.insertBefore(tb,$('#menuBtn'));sheet.append(acts)}
   setQuality(m==='mobile'?'mid':m==='tv'?'high':'mid');size();setTimeout(movePill,60);
   $('#keys').innerHTML=(m==='mobile'||coarse?[['Left','Drag to walk'],['Right','Drag to look around'],['Tap','A model to study it, then a part to isolate it'],['Portals','Walk in, tap them, or use the timeline']]:[['<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>','Walk (hold <kbd>Shift</kbd> to run, <kbd>Space</kbd> to jump)'],['Drag','Look around'],['<kbd>E</kbd> / click','Study a model, then click a part to isolate it'],['Portals','Walk in, click them, or use the timeline']]).map(([a,b2])=>`<span>${a}</span><span>${b2}</span>`).join('')}
 function openDevice(){const rec=detect();let last=null;try{last=localStorage.getItem('dialysis-mode')}catch(_){}
@@ -1176,7 +1186,7 @@ function openDevice(){const rec=detect();let last=null;try{last=localStorage.get
   setTimeout(()=>(document.querySelector(`.dopts [data-mode="${last||rec}"]`)||document.querySelector('.dopts button')).focus(),80)}
 document.querySelectorAll('.dopts button').forEach(x=>x.onclick=()=>{applyMode(x.dataset.mode);$('#device').classList.remove('open');$('#intro').classList.add('open');setTimeout(()=>$('#tourGo').focus(),80)});
 $('#menuBtn').onclick=()=>{const sh=$('#menuSheet'),o=sh.hidden;sh.hidden=!o;$('#menuBtn').setAttribute('aria-expanded',o);if(o)movePill()};
-document.addEventListener('click',e=>{const sh=$('#menuSheet');if(MODE==='mobile'&&!sh.hidden&&e.target.closest('#menuSheet button')&&!e.target.closest('#qBtn,#snd')){sh.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}});
+document.addEventListener('click',e=>{const sh=$('#menuSheet');if(sh.hidden)return;const inSheet=e.target.closest('#menuSheet'),onBtn=e.target.closest('#menuBtn');if((inSheet&&e.target.closest('button')&&!e.target.closest('#qBtn,#snd'))||(!inSheet&&!onBtn)){sh.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false')}});
 $('#devBtn').onclick=()=>{if(started)resetAll(true);else openDevice()};
 /* ---------- quiz ---------- */
 const QBANK=[
