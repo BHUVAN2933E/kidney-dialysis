@@ -77,7 +77,7 @@ nav button[aria-current=true] em{color:var(--era)}
 .m-mobile #timeline{bottom:8px;padding:0}.m-mobile #timeline button{min-height:50px;padding:4px 10px}.m-mobile #timeline b{font-size:15px}.m-mobile #timeline small{display:none}.m-mobile #timeline::before{left:18px;right:18px}
 .m-mobile #hint{bottom:78px;padding:8px 12px}.m-mobile #hint b{font-size:16px}
 .m-mobile #arrive b{font-size:clamp(48px,16vw,80px)}.m-mobile #arrive span{font-size:10px;letter-spacing:.16em}
-.m-mobile #info{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:52dvh!important;transform:translateY(105%)}
+.m-mobile #info{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:var(--mh,52dvh)!important;transform:translateY(105%)}
 .m-mobile #info.open{transform:none}
 .m-mobile .band{padding:14px 18px 12px}.m-mobile .band svg{width:110px;height:110px}.m-mobile #it{font-size:26px;margin-bottom:6px}.m-mobile #ie,.m-mobile #des{font-size:9.5px}
 .m-mobile .scroll{padding:14px 18px 6px}.m-mobile #info .lead{font-size:14px}
@@ -167,6 +167,15 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 .viewing #cross,.viewing #hint,.viewing #help,.viewing #arrive,.viewing #tape{opacity:0!important}
 /* always calm: no instrument clutter */
 #tele,#tape,#frame{display:none!important}
+.wbtn{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
+.wbtn button{width:32px;min-height:32px;height:32px;padding:0;font:500 16px/1 var(--mono);letter-spacing:0;background:rgba(9,13,26,.85)}
+#ie{padding-right:84px}
+#info.min .scroll,#info.min .foot,#info.min #iRes{display:none}#info.min{bottom:auto!important;height:auto!important}
+#iRes{position:absolute;left:0;bottom:0;width:22px;height:22px;cursor:nesw-resize;z-index:3;touch-action:none}
+#iRes::before,#iRes::after{content:"";position:absolute;left:5px;bottom:5px;border-left:1px solid var(--era);border-bottom:1px solid var(--era)}
+#iRes::before{width:11px;height:11px}#iRes::after{width:5px;height:5px}
+.m-mobile #iRes{display:none}.m-mobile #info.min{top:auto!important;bottom:0!important;height:auto!important}
+.m-mobile .band::after{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:rgba(242,236,223,.25)}
 /* draggable info panel */
 .band{cursor:grab;touch-action:none}.band:active{cursor:grabbing}
 /* cinema mode while the narrator speaks */
@@ -361,7 +370,7 @@ header,#timeline,#hint,#help,#info,#pcard,#lead,#menuSheet{transition-property:o
 
 <aside id="info" class="panel" aria-live="polite">
   <div class="band"><svg viewBox="0 0 170 170"><circle cx="85" cy="85" r="80"/><circle cx="85" cy="85" r="60" stroke-dasharray="1 3"/><g class="spin"><circle cx="85" cy="85" r="40"/><circle cx="125" cy="85" r="3" fill="currentColor"/></g><line x1="85" y1="0" x2="85" y2="170"/><line x1="0" y1="85" x2="170" y2="85"/></svg>
-    <span id="num"></span><p id="ie" class="mono"></p><h2 id="it"></h2><p id="des" class="mono"></p></div>
+    <span id="num"></span><div class="wbtn"><button id="iMin" type="button" aria-label="Minimise panel" title="Minimise">–</button><button id="iRst" type="button" aria-label="Reset panel size" title="Reset size">⤢</button></div><p id="ie" class="mono"></p><h2 id="it"></h2><p id="des" class="mono"></p></div>
   <div class="scroll"><div class="body">
     <p class="lead" id="il"></p>
     <div id="parts"><p class="mono">Components · click one, or click the hologram</p><div id="chips"></div></div>
@@ -382,6 +391,7 @@ header,#timeline,#hint,#help,#info,#pcard,#lead,#menuSheet{transition-property:o
     </div>
     <p class="small" id="ihelp"></p>
   </div>
+  <span id="iRes" title="Drag to resize" aria-hidden="true"></span>
 </aside>
 
 <section id="device" class="modal open" aria-label="Choose your device">
@@ -1164,11 +1174,19 @@ const capEl=$('#cap'),vRing=$('#vRing');let capS='';
 let showUI=false,cineK=0;const mini=$('#mini');
 $('#mPlay').onclick=()=>voToggle();$('#mNext').onclick=()=>$('#next').click();$('#mOpen').onclick=()=>{showUI=true};
 $('#mStop').onclick=()=>{tourOn=false;$('#tourTxt').textContent='Tour';$('#bar').hidden=true;voStop();showUI=true};
-function makeDrag(el,handle,skip){let st=null;handle.addEventListener('pointerdown',e=>{if(skip&&e.target.closest(skip))return;if(MODE==='mobile'&&el===mini)return;const t=(el.style.translate||'0px 0px').split(' ').map(parseFloat);st={x:e.clientX,y:e.clientY,tx:t[0]||0,ty:t[1]||0};handle.setPointerCapture(e.pointerId);e.preventDefault()});
+function makeDrag(el,handle,skip){let st=null;handle.addEventListener('pointerdown',e=>{if(skip&&e.target.closest(skip))return;if(MODE==='mobile'&&(el===mini||el===info))return;const t=(el.style.translate||'0px 0px').split(' ').map(parseFloat);st={x:e.clientX,y:e.clientY,tx:t[0]||0,ty:t[1]||0};handle.setPointerCapture(e.pointerId);e.preventDefault()});
   handle.addEventListener('pointermove',e=>{if(!st)return;const r2=el.getBoundingClientRect();let tx=st.tx+e.clientX-st.x,ty=st.ty+e.clientY-st.y;el.style.translate=`${tx}px ${ty}px`;const b=el.getBoundingClientRect();
     if(b.left<0)tx-=b.left;if(b.top<0)ty-=b.top;if(b.right>innerWidth)tx-=b.right-innerWidth;if(b.bottom>innerHeight)ty-=b.bottom-innerHeight;el.style.translate=`${tx}px ${ty}px`});
   const end=()=>{st=null};handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end)}
-makeDrag(mini,mini,'button');makeDrag(info,info.querySelector('.band'),null);
+makeDrag(mini,mini,'button');makeDrag(info,info.querySelector('.band'),'button');
+$('#iMin').onclick=()=>{const m=info.classList.toggle('min');$('#iMin').textContent=m?'+':'–';$('#iMin').setAttribute('aria-label',m?'Restore panel':'Minimise panel');sfx('click')};
+$('#iRst').onclick=()=>{info.style.removeProperty('--mh');info.style.width='';info.style.height='';info.style.bottom='';info.style.translate='';info.classList.remove('min');$('#iMin').textContent='–'};
+{const g=$('#iRes');let st=null;g.addEventListener('pointerdown',e=>{const b=info.getBoundingClientRect();st={x:e.clientX,y:e.clientY,w:b.width,h:b.height};g.setPointerCapture(e.pointerId);e.preventDefault();e.stopPropagation()});
+  g.addEventListener('pointermove',e=>{if(!st)return;const z=parseFloat(getComputedStyle(info).zoom)||1;const w=clamp(st.w-(e.clientX-st.x),300,innerWidth-40),h=clamp(st.h+(e.clientY-st.y),180,innerHeight-30);info.style.width=(w/z)+'px';info.style.height=(h/z)+'px';info.style.bottom='auto'});
+  const end=()=>{st=null};g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end)}
+{const band=info.querySelector('.band');let st=null;band.addEventListener('pointerdown',e=>{if(MODE!=='mobile'||e.target.closest('button'))return;st={y:e.clientY,h:info.getBoundingClientRect().height};band.setPointerCapture(e.pointerId)});
+  band.addEventListener('pointermove',e=>{if(!st)return;info.classList.remove('min');$('#iMin').textContent='–';info.style.setProperty('--mh',clamp(st.h-(e.clientY-st.y),120,innerHeight*.9)+'px')});
+  const end=()=>{st=null};band.addEventListener('pointerup',end);band.addEventListener('pointercancel',end)}
 function cineTick(){const cine=viewI>=0&&(VO.st==='playing'||VO.st==='paused')&&!showUI&&!SEL.id;document.body.classList.toggle('cine',cine);cineK+=((cine?1:0)-cineK)*.05;
   if(cine){const s=ST[VO.i>=0?VO.i:viewI];if($('#mT').textContent!==s.title){$('#mT').textContent=s.title;$('#mEra').textContent=s.era}mini.classList.toggle('paused',VO.st==='paused');$('#mBar i').style.width=$('#vbar i').style.width}}
 function capTick(){cineTick();const on=viewI>=0&&(VO.st==='playing'||VO.st==='paused');let t='';const pw=parseFloat($('#vbar i').style.width)||0;vRing.style.strokeDashoffset=(182.2*(1-pw/100)).toFixed(1);
