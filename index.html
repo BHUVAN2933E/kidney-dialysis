@@ -61,14 +61,23 @@ nav button[aria-current=true] em{color:var(--era)}
 .dcard{margin:auto;width:100%;max-width:900px;text-align:center;animation:fi .8s .2s both}
 .dcard h2{font:500 clamp(36px,6vw,64px)/1 var(--serif);margin:10px 0 10px}
 .dcard .sub{color:var(--mute);margin:0 0 30px}
-.dopts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.dopts button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0;padding:28px 16px 22px;text-transform:none;letter-spacing:0;font:500 14px var(--mono);background:rgba(9,13,26,.75);transition:border-color .25s,transform .25s,background .25s}
-.dopts button:hover,.dopts button:focus-visible{transform:translateY(-4px);background:rgba(217,184,108,.08)}
-.dopts svg{width:84px;height:64px}.dopts svg *{fill:none;stroke:var(--era);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.dopts b{font:600 26px/1.1 var(--serif);color:var(--ink)}
-.dopts span{color:var(--mute);font-size:13px}
-.dopts em{display:none;position:absolute;top:10px;right:10px;font:700 9px var(--mono);letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#0a0d18;background:var(--era);padding:3px 7px}
-.dopts button.rec{border-color:var(--era)}.dopts button.rec em{display:block}
+.dsig{width:74px;height:74px;margin:0 auto 14px;display:block}.dsig circle,.dsig ellipse{fill:none;stroke:var(--era);stroke-width:1}.dsig .o{animation:rot 9s linear infinite;transform-origin:60px 60px}.dsig .o2{animation:rot 14s linear infinite reverse;transform-origin:60px 60px}
+.dopts{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:18px}
+.dopts button{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:0;padding:30px 24px 24px;text-transform:none;letter-spacing:0;font:500 14px var(--mono);background:linear-gradient(180deg,rgba(14,19,38,.92),rgba(8,11,22,.92));border:1px solid rgba(242,236,223,.14);overflow:hidden;transition:border-color .3s,transform .35s cubic-bezier(.2,.9,.2,1),box-shadow .35s}
+.dopts button::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(217,184,108,.18),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+.dopts button:hover,.dopts button:focus-visible{transform:translateY(-6px);border-color:var(--era);box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 1px rgba(217,184,108,.25)}
+.dopts button:hover::after,.dopts button:focus-visible::after,.dopts button.rec::after{opacity:1}
+.dill{width:150px;height:100px;display:grid;place-items:center}.dill svg{width:100%;height:100%;overflow:visible}.dill svg *{fill:none;stroke:var(--era);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.dill .scr{fill:rgba(217,184,108,.08)}.dill .dot{fill:rgba(217,184,108,.35);animation:dpulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes dpulse{50%{transform:scale(1.5);opacity:.5}}
+.dopts b{font:600 32px/1.05 var(--serif);color:var(--ink)}
+.dsub{color:var(--mute);font-size:13.5px}
+.feat{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}.feat i{font-style:normal;font:600 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding:5px 8px;border:1px solid rgba(242,236,223,.14)}
+.go{margin-top:8px;font:700 10.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--era);opacity:.75;transition:opacity .3s,letter-spacing .3s}
+.dopts button:hover .go,.dopts button:focus-visible .go{opacity:1;letter-spacing:.24em}
+.dopts em{display:none;position:absolute;top:14px;right:14px;font:700 9px var(--mono);letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#0a0d18;background:var(--era);padding:4px 8px;z-index:1}
+.dopts button.rec{border-color:rgba(217,184,108,.6)}.dopts button.rec em{display:block}
+.dnote{margin:22px 0 0;color:var(--mute)}
 /* ---------- MOBILE LAYOUT ---------- */
 #menuBtn{display:inline-flex}
 .m-pc #menuSheet,.m-tv #menuSheet{left:18px;right:auto;top:78px;width:420px}
@@ -100,7 +109,7 @@ nav button[aria-current=true] em{color:var(--era)}
 .m-tv #cross{width:60px;height:60px;margin:-30px}
 .m-tv button:focus-visible{outline:3px solid var(--era);outline-offset:4px}
 @media(min-width:701px){.m-tv.viewing #cap{left:calc(50% - 300px)}.m-tv.viewing header{max-width:calc(100% - 640px)}.m-tv.viewing #timeline{transform:translateX(calc(-50% - 230px))}}
-@media(max-width:700px){.dopts{grid-template-columns:1fr;gap:10px}.dopts button{flex-direction:row;padding:14px 16px;text-align:left;align-items:center}.dopts svg{width:52px;height:40px;flex:none}.dopts b{font-size:22px}.dopts button>span{display:none}.dopts em{top:50%;transform:translateY(-50%)}}
+@media(max-width:700px){.dopts{grid-template-columns:1fr;gap:12px}.dopts button{padding:18px 16px 16px;gap:6px}.dill{width:110px;height:64px}.dopts b{font-size:26px}.feat i{font-size:8.5px}.dcard h2{font-size:34px}.dsig{width:52px;height:52px;margin-bottom:8px}.dopts button.rec{order:-1}.dcard .sub{margin-bottom:18px}}
 button{font:600 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;min-height:40px;padding:0 14px;border-radius:0;border:1px solid var(--line);background:rgba(9,13,26,.7);color:var(--ink);cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
 button:hover{border-color:var(--era);color:var(--era2)}
 button:active{background:rgba(242,236,223,.08)}
@@ -209,12 +218,13 @@ kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 
 /* answer effects */
 #qFx{position:fixed;inset:0;z-index:8;pointer-events:none;display:grid;place-items:center;overflow:hidden}
 #qFx .rays,#qFx .wave{position:absolute;left:50%;top:50%;opacity:0}
-#qFx .rays{width:180vmax;height:180vmax;margin:-90vmax;background:repeating-conic-gradient(from 0deg,rgba(95,211,165,.28) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%)}
+#qFx,#qFx .rays,#qFx .wave,#qBig{will-change:transform,opacity}
+#qFx .rays{width:120vmax;height:120vmax;margin:-60vmax;background-size:100% 100%}
 #qFx .wave{width:40px;height:40px;margin:-20px;border-radius:50%;border:3px solid #5fd3a5}
 #qBig{position:relative;font:600 clamp(70px,14vw,180px)/1 var(--serif);letter-spacing:.02em;opacity:0}
 #qFx.ok{background:radial-gradient(circle,rgba(95,211,165,.35),transparent 65%);animation:flash 1.4s ease-out forwards}
 #qFx.ok .rays{animation:rays 1.6s ease-out forwards}#qFx.ok .wave{animation:wave 1s ease-out forwards}
-#qFx.ok #qBig{color:#dfffee;text-shadow:0 0 40px rgba(95,211,165,.9),0 0 90px rgba(95,211,165,.6);animation:slam 1.5s cubic-bezier(.2,1.6,.4,1) forwards}
+#qFx.ok #qBig{color:#dfffee;text-shadow:0 0 24px rgba(95,211,165,.85);animation:slam 1.5s cubic-bezier(.2,1.6,.4,1) forwards}
 #qFx.bad{background:radial-gradient(circle,transparent 30%,rgba(255,40,60,.45));animation:flash 1.2s ease-out forwards}
 #qFx.bad #qBig{color:#ffd9dd;text-shadow:-6px 0 rgba(255,40,80,.9),6px 0 rgba(60,200,255,.8);animation:glitch 1.3s steps(1) forwards}
 @keyframes flash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
@@ -464,14 +474,21 @@ header,#timeline,#hint,#help,#info,#pcard,#lead,#menuSheet{transition-property:o
 
 <section id="device" class="modal open" aria-label="Choose your device">
   <div class="dcard">
-    <p class="mono" style="color:var(--era)">Before we begin</p>
-    <h2>Where are you viewing from?</h2>
-    <p class="sub">The layout adapts to your screen. You can change this later.</p>
+    <svg class="dsig" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke-dasharray="1 4"/><ellipse class="o" cx="60" cy="60" rx="46" ry="16"/><ellipse class="o2" cx="60" cy="60" rx="16" ry="46"/><circle cx="60" cy="60" r="7"/></svg>
+    <p class="mono" style="color:var(--era)">Kidney dialysis · Catalogue Nº 01</p>
+    <h2>How are you exploring today?</h2>
+    <p class="sub">Choose your screen and the observatory reshapes itself around it.</p>
     <div class="dopts">
-      <button type="button" data-mode="pc"><svg viewBox="0 0 64 48"><rect x="10" y="6" width="44" height="28" rx="2"/><path d="M4 40h56l-4-6H8z"/></svg><b>Laptop / PC</b><span>Keyboard &amp; mouse</span><em>Recommended</em></button>
-      <button type="button" data-mode="mobile"><svg viewBox="0 0 64 48"><rect x="22" y="3" width="20" height="42" rx="4"/><path d="M29 40h6"/></svg><b>Mobile</b><span>Phone or small tablet</span><em>Recommended</em></button>
-      <button type="button" data-mode="tv"><svg viewBox="0 0 64 48"><rect x="4" y="4" width="56" height="34" rx="2"/><path d="M22 45h20M32 38v7"/></svg><b>TV / Big screen</b><span>Smart board, projector, TV</span><em>Recommended</em></button>
+      <button type="button" data-mode="pc"><em>Recommended</em>
+        <span class="dill"><svg viewBox="0 0 120 80"><rect x="20" y="8" width="80" height="50" rx="3"/><rect x="26" y="14" width="68" height="38" rx="1" class="scr"/><path d="M8 66h104l-8-8H16z"/><circle cx="60" cy="33" r="8" class="dot"/></svg></span>
+        <b>Computer</b><span class="dsub">Laptop, desktop, smart board or projector</span>
+        <span class="feat"><i>Full layout</i><i>Keyboard &amp; mouse</i><i>Highest detail</i></span><span class="go">Continue →</span></button>
+      <button type="button" data-mode="mobile"><em>Recommended</em>
+        <span class="dill"><svg viewBox="0 0 120 80"><rect x="44" y="4" width="32" height="72" rx="6"/><rect x="48" y="12" width="24" height="54" rx="1" class="scr"/><path d="M56 71h8"/><circle cx="60" cy="39" r="6" class="dot"/></svg></span>
+        <b>Phone or tablet</b><span class="dsub">Android, iPhone or iPad</span>
+        <span class="feat"><i>Compact layout</i><i>Touch joystick</i><i>Battery friendly</i></span><span class="go">Continue →</span></button>
     </div>
+    <p class="mono dnote">You can switch any time from the ☰ menu</p>
   </div>
 </section>
 <section id="intro" class="modal">
@@ -646,12 +663,12 @@ const H=AREAS.hall.g,HW=3,HL0=6,HL1=-28;
    box(.012,.012,HL0-HL1,BASIC(0x9c8048),H,sx*(HW-.03),3.86,(HL0+HL1)/2)}
  const pm=L(0x141a2b),br=BASIC(0xd9b86c);
  for(let z=3;z>HL1+1;z-=4){const lp=mesh(new THREE.PlaneGeometry(3.2,3.2),glowMat(0xffd9a0,.09),H,0,.012,z);lp.rotation.x=-Math.PI/2;box(.9,.01,.01,br,H,0,3.96,z);
-   for(const sx of [-1,1]){const zz=z+2;if((sx<0&&Math.abs(zz+9)<1.8)||(sx>0&&Math.abs(zz+17)<1.8)||(sx<0&&Math.abs(zz+21)<1.8))continue;box(.14,4,.2,pm,H,sx*(HW-.07),2,zz);box(.008,3.4,.008,br,H,sx*(HW-.145),2,zz-.07);box(.008,3.4,.008,br,H,sx*(HW-.145),2,zz+.07);
+   for(const sx of [-1,1]){const zz=z+2;if((sx<0&&(Math.abs(zz+8)<1.8||Math.abs(zz+20)<1.8))||(sx>0&&Math.abs(zz+14)<1.8))continue;box(.14,4,.2,pm,H,sx*(HW-.07),2,zz);box(.008,3.4,.008,br,H,sx*(HW-.145),2,zz-.07);box(.008,3.4,.008,br,H,sx*(HW-.145),2,zz+.07);
      const sp=mesh(new THREE.PlaneGeometry(.9,1.6),glowMat(0xffd9a0,.12),H,sx*(HW-.16),3.2,zz);sp.rotation.y=-sx*Math.PI/2}}}
-makePortal(H,-HW+.03,-9,Math.PI/2,'past','past','hall');
-makePortal(H,HW-.03,-17,-Math.PI/2,'present','present','hall');
-makePortal(H,0,HL1+.03,0,'future','future','hall');
-makePortal(H,-HW+.03,-21,Math.PI/2,'quiz','quiz','hall');
+makePortal(H,-HW+.03,-8,Math.PI/2,'past','past','hall');
+makePortal(H,HW-.03,-14,-Math.PI/2,'present','present','hall');
+makePortal(H,-HW+.03,-20,Math.PI/2,'future','future','hall');
+makePortal(H,0,HL1+.03,0,'quiz','quiz','hall');
 function sign(p,a,x,y,z,ry,w=2.8){const A=AREAS[a],ac='#'+A.acc.toString(16).padStart(6,'0'),num={past:'I',present:'II',future:'III',quiz:'IV'}[a];
   textPlane(w,.62,896,(g,W,Hh)=>{g.textAlign='center';g.fillStyle=ac;g.font='700 26px Manrope, sans-serif';g.fillText(`OBS. ${num}  ·  EVENT HORIZON`,W/2,34);g.font='500 120px \"Cormorant Garamond", serif';g.fillText(A.title,W/2,140);g.fillStyle='rgba(242,236,223,.6)';g.font='400 26px Manrope, sans-serif';g.fillText(A.sub.toUpperCase(),W/2,186)},p,x,y,z,ry)}
 const PL={past:['I','The Past','1943 · Kolff’s rotating drum'],present:['II','The Present','Today · Hemodialysis machine'],future:['III','The Future','Tomorrow · Portable purifier'],quiz:['IV','The Quiz','5 questions · Test yourself'],hall:['↩','Return','Back to the hallway']};
@@ -660,8 +677,8 @@ function portalSign(p,to,col,x,y,z,sc=1){const ac='#'+col.toString(16).padStart(
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,fog:false,transparent:true,depthWrite:false}));sp.scale.set(2.6*sc,.84*sc,1);sp.position.set(x,y,z);sp.renderOrder=5;p.add(sp);return sp}
 function chevrons(p,col,x,z,ry){const ac='#'+col.toString(16).padStart(6,'0');const tex=canvasTex(256,512,(g,W,Hh)=>{g.strokeStyle=ac;g.lineWidth=16;g.lineCap='round';g.lineJoin='round';for(let k=0;k<3;k++){const y=90+k*150;g.globalAlpha=.35+k*.3;g.beginPath();g.moveTo(40,y+60);g.lineTo(W/2,y);g.lineTo(W-40,y+60);g.stroke()}},1);
   const m=mesh(new THREE.PlaneGeometry(.9,1.8),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}),p,x,.02,z);m.rotation.set(-Math.PI/2,0,ry);return m}
-portalSign(H,'past',AREAS.past.acc,-HW+.95,3.45,-9);portalSign(H,'present',AREAS.present.acc,HW-.95,3.45,-17);portalSign(H,'future',AREAS.future.acc,0,3.55,HL1+.9);portalSign(H,'quiz',AREAS.quiz.acc,-HW+.95,3.45,-21);
-chevrons(H,AREAS.past.acc,-HW+1.3,-9,Math.PI/2);chevrons(H,AREAS.present.acc,HW-1.3,-17,-Math.PI/2);chevrons(H,AREAS.future.acc,0,HL1+1.4,0);chevrons(H,AREAS.quiz.acc,-HW+1.3,-21,Math.PI/2);
+portalSign(H,'past',AREAS.past.acc,-HW+.95,3.45,-8);portalSign(H,'present',AREAS.present.acc,HW-.95,3.45,-14);portalSign(H,'future',AREAS.future.acc,-HW+.95,3.45,-20);portalSign(H,'quiz',AREAS.quiz.acc,0,3.55,HL1+.9);
+chevrons(H,AREAS.past.acc,-HW+1.3,-8,Math.PI/2);chevrons(H,AREAS.present.acc,HW-1.3,-14,-Math.PI/2);chevrons(H,AREAS.future.acc,-HW+1.3,-20,Math.PI/2);chevrons(H,AREAS.quiz.acc,0,HL1+1.4,0);
 textPlane(4.6,.9,1024,(g,W,Hh)=>{g.textAlign='center';g.fillStyle='#f2ecdf';g.font='500 96px \"Cormorant Garamond", serif';g.fillText('Kidney dialysis',W/2,88);g.fillStyle='#d9b86c';g.font='500 26px Manrope, sans-serif';g.fillText('CATALOGUE Nº 01  ·  START WITH THE KIDNEY',W/2,150)},H,0,3.2,HL0-.02,Math.PI);
 
 /* ---------- era galleries: gradient sky, floating platform ---------- */
@@ -974,7 +991,7 @@ function initAudio(){if(AU.c)return;const C=window.AudioContext||window.webkitAu
     AU.ph=AU.G(0);AU.ph.connect(AU.m);for(const [fr,v] of [[55,.22],[82.4,.1]]){const po=c.createOscillator();po.frequency.value=fr;po.connect(AU.G(v)).connect(AU.ph);po.start()}
     setPad(area);loadSfx()}catch(e){AU.c=null}}
 AU.buf={};
-function loadSfx(){for(const n of ['portal','pop'])fetch('sfx/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((ok,no)=>AU.c.decodeAudioData(a,ok,no))).then(b=>{AU.buf[n]=b}).catch(()=>{})}
+function loadSfx(){const get=u=>fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject());for(const n of ['portal','pop'])get('sfx/'+n+'.mp3').catch(()=>get('https://bhuvan2933e.github.io/kidney-dialysis/sfx/'+n+'.mp3')).then(a=>new Promise((ok,no)=>AU.c.decodeAudioData(a,ok,no))).then(b=>{AU.buf[n]=b}).catch(()=>{})}
 function playBuf(n,vol=1,rate=1){if(!AU.c||!AU.on||!AU.buf[n])return false;const s=AU.c.createBufferSource(),g=AU.c.createGain();s.buffer=AU.buf[n];s.playbackRate.value=rate;g.gain.value=vol;s.connect(g).connect(AU.m);s.start();return true}
 AU.src=b=>{const s=AU.c.createBufferSource();s.buffer=b;s.loop=true;s.start(0,Math.random()*1.5);return{n:s,stop:t=>s.stop(t)}};
 AU.F=(t,f,q)=>{const b=AU.c.createBiquadFilter();b.type=t;b.frequency.value=f;if(q)b.Q.value=q;return b};
@@ -1036,16 +1053,22 @@ function voUI(){const p=VO.st==='playing';vEl.classList.toggle('playing',p);$('#
   vBtn.setAttribute('aria-label',p?'Pause the narration':VO.st==='paused'?'Resume the narration':'Listen to the narration');
   $('#vLbl').textContent=p?'Narrating…':VO.st==='paused'?'Paused':VO.st==='done'?'Narration finished':'Narrated guide'}
 function voStop(){VO.st='idle';VO.cur=null;try{VO.a.pause()}catch(_){}if(window.speechSynthesis)speechSynthesis.cancel();duck(false);voUI();$('#vbar i').style.width='0'}
-function voPlay(i){voStop();showUI=false;if(!AU.on)return;VO.i=i;VO.st='playing';VO.tts=false;VO.el=0;VO.a.src='vo/'+ST[i].b+'.mp3';VO.a.currentTime=0;
-  VO.a.play().then(()=>duck(true)).catch(()=>{if(VO.i===i&&VO.st==='playing'&&!VO.tts)ttsStart(ST[i].narr)});voUI()}
-VO.a.onerror=()=>{if(VO.st==='playing'&&!VO.tts)ttsStart(ST[VO.i].narr)};
+const REMOTE='https://bhuvan2933e.github.io/kidney-dialysis/';
+const voSrc=(i,k)=>(k?REMOTE:'')+'vo/'+ST[i].b+'.mp3';
+function voFail(i,e,src){if(VO.i!==i||VO.st!=='playing'||VO.tts||src!==VO.a.src)return;
+  if(e&&e.name==='NotAllowedError'){VO.st='paused';duck(false);voUI();return}
+  if(VO.try===0){VO.try=1;VO.a.src=voSrc(i,1);const s2=VO.a.src;VO.a.play().then(()=>duck(true)).catch(err=>voFail(i,err,s2));return}
+  VO.try=2;ttsStart(ST[i].narr)}
+function voPlay(i){voStop();showUI=false;if(!AU.on)return;VO.i=i;VO.st='playing';VO.tts=false;VO.el=0;VO.try=0;VO.a.src=voSrc(i,0);VO.a.currentTime=0;const src0=VO.a.src;
+  VO.a.play().then(()=>duck(true)).catch(e=>voFail(i,e,src0));voUI()}
+VO.a.onerror=()=>voFail(VO.i,null,VO.a.src);
 VO.a.onended=()=>{if(!VO.tts&&VO.st==='playing')voEnd()};
 function ttsStart(text){VO.tts=true;VO.q=text.match(/[^.!?]+[.!?]+/g)||[text];VO.qi=0;VO.el=0;VO.est=text.split(/\s+/).length/2.6;duck(true);ttsNext()}
 function ttsNext(){if(VO.st!=='playing')return;if(VO.qi>=VO.q.length){voEnd();return}if(!window.speechSynthesis)return;
   const u=new SpeechSynthesisUtterance(VO.q[VO.qi].trim()),v=pickVoice();if(v)u.voice=v;u.rate=.98;u.onend=()=>{if(VO.cur===u&&VO.st==='playing'){VO.qi++;ttsNext()}};VO.cur=u;speechSynthesis.speak(u)}
 function voEnd(){VO.st='done';VO.cur=null;VO.doneAt=clock;duck(false);voUI();$('#vbar i').style.width='100%'}
 function voToggle(){if(viewI<0)return;if(VO.st==='playing'){VO.st='paused';if(VO.tts){VO.cur=null;speechSynthesis&&speechSynthesis.cancel()}else VO.a.pause();duck(false);voUI()}
-  else if(VO.st==='paused'){VO.st='playing';duck(true);if(VO.tts)ttsNext();else VO.a.play().catch(()=>{});voUI()}
+  else if(VO.st==='paused'){VO.st='playing';duck(true);if(VO.tts)ttsNext();else{const s3=VO.a.src;VO.a.play().catch(e=>voFail(VO.i,e,s3))}voUI()}
   else voPlay(viewI)}
 vBtn.onclick=voToggle;
 function voTick(dt){if(VO.st==='playing'){let p;if(VO.tts){VO.el+=dt;p=Math.max(VO.qi/VO.q.length,Math.min(.98,VO.el/VO.est));if(VO.el>VO.est*1.7+4)voEnd()}else p=VO.a.duration?VO.a.currentTime/VO.a.duration:0;$('#vbar i').style.width=(p*100).toFixed(1)+'%'}}
@@ -1068,10 +1091,10 @@ function discover(i){if(seen.has(i))return;seen.add(i);const d=$('#disc');d.quer
   d.classList.remove('pop');void d.offsetWidth;d.classList.add('pop');
   if(seen.size===ST.length){setTimeout(()=>{sfx('fanfare');confetti();toast('Catalogue complete · all '+ST.length+' objects','★')},700)}else{sfx('discover');toast('Object catalogued · '+seen.size+' / '+ST.length)}}
 const fxc=$('#fx'),fxx=fxc.getContext('2d');let conf=[],confOn=false;
-function confetti(){if(RM)return;fxc.width=innerWidth*Math.min(DPR,2);fxc.height=innerHeight*Math.min(DPR,2);const cols=['#d9b86c','#f0dca8','#6f9cff','#b79cff','#e0915a','#f2ecdf','#dccfff'];
+function confetti(){if(RM)return;if(fxc.width!==innerWidth||fxc.height!==innerHeight){fxc.width=innerWidth;fxc.height=innerHeight}const cols=['#d9b86c','#f0dca8','#6f9cff','#b79cff','#e0915a','#f2ecdf','#dccfff'];
   for(let i=0;i<160;i++)conf.push({x:innerWidth*(.2+Math.random()*.6),y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-6-Math.random()*10,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:6+Math.random()*7,h:3+Math.random()*5,c:cols[i%cols.length],t:0});
   for(let k=0;k<10;k++)setTimeout(()=>sfx('pop',.8),k*90+Math.random()*60);if(!confOn){confOn=true;requestAnimationFrame(confStep)}}
-function confStep(){const k=Math.min(DPR,2);fxx.setTransform(k,0,0,k,0,0);fxx.clearRect(0,0,innerWidth,innerHeight);conf=conf.filter(p=>p.t<200&&p.y<innerHeight+30);
+function confStep(){const k=1;fxx.setTransform(k,0,0,k,0,0);fxx.clearRect(0,0,innerWidth,innerHeight);conf=conf.filter(p=>p.t<200&&p.y<innerHeight+30);
   for(const p of conf){p.t++;p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;fxx.save();fxx.translate(p.x,p.y);fxx.rotate(p.r);fxx.fillStyle=p.c;fxx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.t*.15)));fxx.restore()}
   if(conf.length)requestAnimationFrame(confStep);else{confOn=false;fxx.clearRect(0,0,innerWidth,innerHeight)}}
 function ripple(x,y){if(RM)return;const d=document.createElement('div');d.className='rip';d.style.left=x+'px';d.style.top=y+'px';document.body.append(d);setTimeout(()=>d.remove(),650)}
@@ -1098,7 +1121,7 @@ function update(dt){
 
 /* ---------- travel between areas ---------- */
 const SPAWN={hall:{x:0,z:4.4,yaw:0},past:{x:0,z:5,yaw:0},present:{x:0,z:5,yaw:0},future:{x:0,z:5,yaw:0},quiz:{x:0,z:5,yaw:0}};
-const BACKTO={past:{x:-1.4,z:-9,yaw:-Math.PI/2},present:{x:1.4,z:-17,yaw:Math.PI/2},future:{x:0,z:-25.6,yaw:Math.PI},quiz:{x:-1.4,z:-21,yaw:-Math.PI/2}};
+const BACKTO={past:{x:-1.4,z:-8,yaw:-Math.PI/2},present:{x:1.4,z:-14,yaw:Math.PI/2},future:{x:-1.4,z:-20,yaw:-Math.PI/2},quiz:{x:0,z:-25.6,yaw:Math.PI}};
 let dive=null,arrT=-1,arrA=null,introT=-1;
 const ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 const easeOB=x=>{x=clamp(x,0,1);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -1176,10 +1199,10 @@ $('#next').onclick=()=>openView((viewI+1)%ST.length);
 $('#close').onclick=closeView;
 function start(){started=true;clearTimeout(start.t);start.t=setTimeout(()=>$('#help').classList.add('gone'),7000);$('#intro').classList.remove('open');showHint();introT=0;arrival('hall',null,true);if(!RM){cp.set(0,EYE+.5,6.8);lt.set(0,EYE-.1,-6);wbl=0}}
 let MODE='pc';
-const detect=()=>{const w=Math.min(screen.width,screen.height),big=Math.max(innerWidth,innerHeight);return coarse&&w<760?'mobile':(/tv|smart-tv|googletv|appletv|hbbtv|crkey/i.test(navigator.userAgent)||big>=2400)?'tv':'pc'};
-function applyMode(m){MODE=m;const b=document.body;b.classList.remove('m-pc','m-mobile','m-tv');b.classList.add('m-'+m);try{localStorage.setItem('dialysis-mode',m)}catch(_){}
+const detect=()=>{const w=Math.min(screen.width,screen.height);return coarse&&w<900?'mobile':'pc'};
+function applyMode(m){if(m!=='mobile')m='pc';MODE=m;const b=document.body;b.classList.remove('m-pc','m-mobile','m-tv');b.classList.add('m-'+m);try{localStorage.setItem('dialysis-mode',m)}catch(_){}
   const hdr=$('header'),sheet=$('#menuSheet'),nav=$('nav'),acts=$('.acts');const tb=$('#tourBtn');sheet.hidden=true;$('#menuBtn').setAttribute('aria-expanded','false');if(m==='mobile'){acts.prepend(tb);sheet.append(nav,acts)}else{hdr.insertBefore(nav,$('#menuBtn'));hdr.insertBefore(tb,$('#menuBtn'));sheet.append(acts)}
-  setQuality(m==='mobile'?'mid':m==='tv'?'high':'mid');size();setTimeout(movePill,60);
+  setQuality('mid');size();setTimeout(movePill,60);
   $('#keys').innerHTML=(m==='mobile'||coarse?[['Left','Drag to walk'],['Right','Drag to look around'],['Tap','A model to study it, then a part to isolate it'],['Portals','Walk in, tap them, or use the timeline']]:[['<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>','Walk (hold <kbd>Shift</kbd> to run, <kbd>Space</kbd> to jump)'],['Drag','Look around'],['<kbd>E</kbd> / click','Study a model, then click a part to isolate it'],['Portals','Walk in, click them, or use the timeline']]).map(([a,b2])=>`<span>${a}</span><span>${b2}</span>`).join('')}
 function openDevice(){const rec=detect();let last=null;try{last=localStorage.getItem('dialysis-mode')}catch(_){}
   document.querySelectorAll('.dopts button').forEach(x=>x.classList.toggle('rec',x.dataset.mode===rec));$('#intro').classList.remove('open');$('#device').classList.add('open');
@@ -1214,7 +1237,29 @@ const QBANK=[
 ['What makes portable dialysis machines hard to build?',['Size, battery life and safe blood access','Blood can only be cleaned in hospitals','Kidneys reject portable machines','They need 100 litres of water a minute'],'Miniaturising pumps and power, and keeping blood access safe, are the big challenges.'],
 ['What does the hormone ADH do in the collecting duct?',['Helps the body keep more water','Filters the blood','Makes red blood cells','Stops blood flow'],'ADH opens water channels so more water is kept.'],
 ['What is the job of the renal pelvis?',['Funnels urine into the ureter','Filters the blood','Makes hormones','Pumps blood'],'The renal pelvis gathers urine and passes it to the ureter.'],
-['Why are most dialyzers thrown away after one use?',['To keep treatment clean and safe','They melt during use','They are made of paper','They only work once a year'],'Many clinics use each disposable dialyzer only once.']];
+['Why are most dialyzers thrown away after one use?',['To keep treatment clean and safe','They melt during use','They are made of paper','They only work once a year'],'Many clinics use each disposable dialyzer only once.'],
+['Where are your kidneys?',['On either side of the spine, below the ribs','Behind the heart','Inside the skull','Just under the skin of the belly'],'They sit on either side of the spine, just below the ribs.'],
+['About how long is an adult kidney?',['About 11–12 cm','About 3 cm','About 30 cm','About 50 cm'],'Each kidney is roughly the size of a fist, about 11–12 cm long.'],
+['What is the outer layer of the kidney called?',['The cortex','The medulla','The pelvis','The ureter'],'The cortex holds the glomeruli, where filtering begins.'],
+['Which cone-shaped structures help concentrate urine?',['The renal pyramids','The calyces','The glomeruli','The arterioles'],'The pyramids are bundles of tubules in the medulla.'],
+['Which vessel carries blood into the glomerulus?',['The afferent arteriole','The efferent arteriole','The ureter','The collecting duct'],'The afferent arteriole brings blood in; the narrower efferent one takes it out.'],
+['Which part of the nephron builds the salt gradient that concentrates urine?',['The loop of Henle','Bowman’s capsule','The renal artery','The adrenal gland'],'The loop of Henle creates the gradient that lets urine be concentrated.'],
+['What gives a modern dialyzer its huge filtering surface?',['Thousands of hollow fibres','One wide pipe','A spinning drum','A sponge'],'Blood runs through thousands of hair-thin hollow fibres.'],
+['Why is dialysate warmed before it reaches the dialyzer?',['To keep the patient’s body at a safe temperature','To boil away the waste','To make the machine quieter','It is never warmed'],'The machine keeps the fluid near body temperature.'],
+['What does the drip chamber on the venous line trap?',['Air bubbles','Red blood cells','Salt crystals','Urea'],'It traps bubbles before the blood goes back to the patient.'],
+['Why does a roller pump keep blood clean and safe?',['The blood never touches the pump','It cools the blood','It adds oxygen','It filters bacteria'],'Rollers squeeze the outside of the tube, so the blood stays sealed inside.'],
+['How long does a new fistula usually need before it can be used?',['Several weeks','A few minutes','One hour','Ten years'],'A fistula usually needs weeks to mature and strengthen.'],
+['In peritoneal dialysis, what pulls extra water out of the blood?',['Glucose in the fluid, by osmosis','A roller pump','A magnet','Heat'],'Glucose in the fluid draws water out by osmosis.'],
+['Where is peritoneal dialysis usually done?',['At home','Only in operating theatres','Only in laboratories','Only in ambulances'],'Peritoneal dialysis is usually done at home after training.'],
+['What machine can run peritoneal dialysis overnight?',['A cycler','A roller pump','A Kolff drum','A bioprinter'],'A cycler runs the exchanges automatically while the patient sleeps.'],
+['Who carried out the first human dialysis treatments, in the 1920s?',['Georg Haas','Willem Kolff','William Bowman','Belding Scribner'],'Georg Haas treated the first patients in Germany in the 1920s.'],
+['Scribner’s 1960 shunt tubes were made of…',['Teflon','Wood','Copper','Glass'],'Thin Teflon tubes were placed in an artery and a vein.'],
+['What would the AI unit in the portable concept keep watch over?',['Pressures, air and vital signs','The weather','The patient’s messages','The battery’s colour'],'It monitors pressures, air and vital signs.'],
+['Some portable dialysis designs regenerate their fluid using…',['Sorbent cartridges','Sunlight','Magnets','Sea water'],'Sorbents clean and reuse a small volume of dialysate.'],
+['Do the kidneys help control blood pressure?',['Yes, by balancing salt and water','No, only the heart does','No, only the lungs do','No, blood pressure is never controlled'],'Kidneys help set blood pressure through salt and water balance.'],
+['Which of these do the kidneys keep in balance?',['Sodium, potassium, calcium and acid levels','Only sugar','Only oxygen','Only fat'],'They balance key salts and the body’s acid–base level.'],
+['How many kidneys do most people have?',['Two','One','Three','Four'],'Most people have two kidneys, one on each side of the spine.'],
+['What is the clean blood returned to the patient through?',['The venous line','The arterial line','The waste bottle','The concentrate jug'],'Cleaned blood returns through the venous (blue) line.']];
 const QZ={on:false,qs:[],i:0,score:0,lock:false,last:[]};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function quizStart(){const pool=shuf(QBANK.map((_,i)=>i).filter(i=>!QZ.last.includes(i)));const pick=pool.slice(0,5);QZ.last=pick;
@@ -1223,14 +1268,16 @@ function quizStart(){const pool=shuf(QBANK.map((_,i)=>i).filter(i=>!QZ.last.incl
 function qRender(){const Q=QZ.qs[QZ.i];QZ.lock=false;$('#qN').textContent=`Question ${QZ.i+1} / 5`;document.querySelectorAll('#qPips i').forEach((p,k)=>{if(k===QZ.i)p.classList.add('cur')});
   $('#qQ').textContent=Q.q;const O=$('#qO');O.textContent='';Q.o.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<kbd>${k+1}</kbd>`;b.append(o.t);b.onclick=()=>qAnswer(k);b.onpointerenter=()=>sfx('ui');O.append(b)});
   $('#qE').hidden=true;$('#qNext').hidden=true;const box=$('#qBox');box.style.animation='none';void box.offsetWidth;box.style.animation='';setTimeout(()=>O.firstChild&&O.firstChild.focus({preventScroll:true}),50)}
+(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),g=x.createRadialGradient(256,256,0,256,256,256);g.addColorStop(0,'rgba(95,211,165,.55)');g.addColorStop(.6,'rgba(95,211,165,.12)');g.addColorStop(1,'rgba(95,211,165,0)');x.fillStyle=g;
+  for(let a=0;a<360;a+=18){x.beginPath();x.moveTo(256,256);x.arc(256,256,256,a*Math.PI/180,(a+6)*Math.PI/180);x.closePath();x.fill()}document.querySelector('#qFx .rays').style.backgroundImage=`url(${c.toDataURL()})`})();
 function qFx(kind,word){const fx=$('#qFx');fx.className='';void fx.offsetWidth;$('#qBig').textContent=word;fx.className=kind;clearTimeout(qFx.t);qFx.t=setTimeout(()=>fx.className='',1700)}
 function qAnswer(k){if(QZ.lock)return;QZ.lock=true;const Q=QZ.qs[QZ.i],bs=[...document.querySelectorAll('#qO button')];bs.forEach(b=>b.disabled=true);const good=Q.o[k].ok,ci=Q.o.findIndex(o=>o.ok),pip=document.querySelectorAll('#qPips i')[QZ.i];pip.classList.remove('cur');
   tv.set(0,2.25,1.2).add(AREAS.quiz.o);
   if(good){QZ.score++;bs[k].classList.add('ok');pip.classList.add('ok');bs.forEach((b,j)=>{if(j!==k)b.classList.add('dim')});const sEl=$('#qS');sEl.textContent='Score '+QZ.score;sEl.classList.remove('bump');void sEl.offsetWidth;sEl.classList.add('bump');
     qFx('ok',['Correct!','Brilliant!','Spot on!','Nailed it!','Excellent!'][Math.random()*5|0]);QC.pulse=1;QC.spin=1;QC.waveT=0;
-    for(const c of [0x5fd3a5,0xd9b86c,0xffffff,0x6f9cff,0xb79cff])burst(tv,c,26,4.2,.06);if(!RM){confettiSmall()}sfx('discover');setTimeout(()=>playBuf('pop',.9,1.25)||sfx('pop'),80);shake(.15)}
+    const bp=tv.clone();[0x5fd3a5,0xd9b86c,0xffffff].forEach((c,k)=>setTimeout(()=>burst(bp,c,24,4.2,.06),k*60));if(!RM)setTimeout(confettiSmall,120);sfx('discover');setTimeout(()=>playBuf('pop',.9,1.25)||sfx('pop'),80);shake(.15)}
   else{bs[k].classList.add('bad');bs[ci].classList.add('ok');pip.classList.add('bad');bs.forEach((b,j)=>{if(j!==k&&j!==ci)b.classList.add('dim')});qFx('bad','Wrong');QC.err=1.2;
-    for(let n=0;n<3;n++)burst(tv,0xff4d5e,22,3,.05,-.5);sfx('buzz');document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),520);shake(.35)}
+    const bp2=tv.clone();setTimeout(()=>burst(bp2,0xff4d5e,36,3,.05,-.5),40);sfx('buzz');document.body.classList.remove('shake');void document.body.offsetWidth;document.body.classList.add('shake');setTimeout(()=>document.body.classList.remove('shake'),520);shake(.35)}
   const e=$('#qE');e.textContent=(good?'✓ ':'✗ The answer is “'+Q.o[ci].t+'”. ')+Q.e;e.hidden=false;const nb=$('#qNext');nb.textContent=QZ.i<4?'Next question →':'See my score →';nb.hidden=false;setTimeout(()=>nb.focus({preventScroll:true}),400)}
 function qNext(){if(!QZ.lock)return;QZ.i++;if(QZ.i<5)qRender();else qResults()}
 function qResults(){const s2=QZ.score;$('#qBox').hidden=true;const R2=$('#qRes');R2.hidden=false;R2.style.animation='none';void R2.offsetWidth;R2.style.animation='';
@@ -1238,7 +1285,7 @@ function qResults(){const s2=QZ.score;$('#qBox').hidden=true;const R2=$('#qRes')
   const [t,d]=s2===5?['Perfect score!','You’re a dialysis expert. Every answer right.']:s2===4?['Excellent!','Just one slipped past you.']:s2===3?['Good job!','You know the basics well.']:s2===2?['Not bad','Explore the exhibits and try again.']:['Keep exploring','Walk the portals, then take a new quiz.'];
   $('#qRT').textContent=t;$('#qRD').textContent=d;if(s2>=3){confetti();sfx('fanfare')}else sfx('chime');QC.pulse=1;QC.spin=1;QC.waveT=0;setTimeout(()=>$('#qAgain').focus({preventScroll:true}),300)}
 function quizClose(){QZ.on=false;$('#quiz').hidden=true;document.body.classList.remove('quizon')}
-function confettiSmall(){if(RM)return;fxc.width=innerWidth*Math.min(DPR,2);fxc.height=innerHeight*Math.min(DPR,2);const cols=['#5fd3a5','#d9b86c','#f2ecdf','#6f9cff','#b79cff'];
+function confettiSmall(){if(RM)return;if(fxc.width!==innerWidth||fxc.height!==innerHeight){fxc.width=innerWidth;fxc.height=innerHeight}const cols=['#5fd3a5','#d9b86c','#f2ecdf','#6f9cff','#b79cff'];
   for(let i=0;i<70;i++)conf.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*16,vy:-5-Math.random()*11,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,w:6+Math.random()*7,h:3+Math.random()*5,c:cols[i%cols.length],t:0});if(!confOn){confOn=true;requestAnimationFrame(confStep)}}
 let shakeA=0;function shake(a){if(!RM)shakeA=Math.max(shakeA,a)}
 $('#qNext').onclick=qNext;$('#qAgain').onclick=()=>{quizStart()};$('#qHome').onclick=()=>{quizClose();goArea('hall')};$('#qX').onclick=()=>{quizClose();goArea('hall')};
