@@ -777,9 +777,9 @@ function bakeEnv(){const sz=coarse?128:256;let hallEnv=null;for(const k in AREAS
   A.floorMat.envMap=rt.texture;A.floorMat.combine=THREE.MixOperation;A.floorMat.reflectivity=k==='past'?.1:.16;A.floorMat.needsUpdate=true;if(k==='hall')hallEnv=rt.texture}
 }
 /* ---------- life in the blood: cells, fibres and nano-sensors ---------- */
-const RBC=new THREE.LatheGeometry([[0,-.12],[.3,-.15],[.6,-.27],[.85,-.3],[.98,-.18],[1,0],[.98,.18],[.85,.3],[.6,.27],[.3,.15],[0,.12]].map(([x,y])=>new THREE.Vector2(x,y)),14);
+const RBC=new THREE.LatheGeometry([[0,-.12],[.3,-.15],[.6,-.27],[.85,-.3],[.98,-.18],[1,0],[.98,.18],[.85,.3],[.6,.27],[.3,.15],[0,.12]].map(([x,y])=>new THREE.Vector2(x,y)),28);
 const rbcM=new THREE.MeshPhongMaterial({color:0xc8142f,emissive:0x3a0208,specular:0xff8090,shininess:60});
-const WBC=(()=>{const g=new THREE.SphereGeometry(1,28,18),pa=g.attributes.position,v=new THREE.Vector3();for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i);v.multiplyScalar(1+.12*Math.sin(v.x*7)*Math.sin(v.y*6)*Math.sin(v.z*8));pa.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g})();
+const WBC=(()=>{const g=new THREE.SphereGeometry(1,48,32),pa=g.attributes.position,v=new THREE.Vector3();for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i);v.multiplyScalar(1+.12*Math.sin(v.x*7)*Math.sin(v.y*6)*Math.sin(v.z*8));pa.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g})();
 const wbcM=new THREE.MeshPhongMaterial({color:0xf1e6ff,emissive:0x2a1d3a,specular:0xffffff,shininess:40});
 const PLT=new THREE.CylinderGeometry(1,1,.3,10),pltM=new THREE.MeshPhongMaterial({color:0xf2c14e,emissive:0x3a2a05,shininess:30});
 /* a stream of instanced particles; pos(i) gives a start point, step(c,dt,t) moves it */
@@ -1082,7 +1082,6 @@ function initAudio(){if(AU.c)return;const C=window.AudioContext||window.webkitAu
   try{const c=AU.c=new C();AU.m=c.createGain();AU.m.gain.value=AU.on?1:0;AU.d=c.createGain();const cp2=c.createDynamicsCompressor();cp2.threshold.value=-16;cp2.ratio.value=4;cp2.attack.value=.004;cp2.release.value=.2;AU.m.connect(AU.d).connect(cp2).connect(c.destination);
     const nb=br=>{const b=c.createBuffer(1,c.sampleRate*2,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;if(br){l=(l+.02*w)/1.02;d[i]=l*3.5}else d[i]=w}return b};
     AU.wb=nb(false);AU.bb=nb(true);
-    AU.ph=AU.G(0);AU.ph.connect(AU.m);for(const [fr,v] of [[55,.22],[82.4,.1]]){const po=c.createOscillator();po.frequency.value=fr;po.connect(AU.G(v)).connect(AU.ph);po.start()}
     setPad(area);loadSfx()}catch(e){AU.c=null}}
 AU.buf={};
 function loadSfx(){const get=u=>fetch(u).then(r=>r.ok?r.arrayBuffer():Promise.reject());for(const n of ['portal','pop'])get('sfx/'+n+'.mp3').catch(()=>get('https://bhuvan2933e.github.io/kidney-dialysis/sfx/'+n+'.mp3')).then(a=>new Promise((ok,no)=>AU.c.decodeAudioData(a,ok,no))).then(b=>{AU.buf[n]=b}).catch(()=>{})}
@@ -1106,7 +1105,8 @@ function loopOf(kind){const c=AU.c,out=AU.G(0),srcs=[],ctl={};out.connect(AU.m);
 }
   n.connect(out);return{out,ctl,kind,stop(){const t=AU.c.currentTime;out.gain.setTargetAtTime(0,t,.15);srcs.forEach(s=>{try{s.stop(t+.8)}catch(_){}})}}}
 const LV={flow:.38,bubble:.32,rumble:.5,pump:.45,trickle:.35,whir:.2,stepper:.08,hall:.7,past:.65,present:.6,future:.65,quiz:.6};
-function setPad(a){if(!AU.c)return;if(AU.pad)AU.pad.stop();AU.pad=loopOf(a);AU.pad.out.gain.setTargetAtTime(LV[a]*.55,AU.c.currentTime,.8)}
+/* no background drones: only sounds triggered by the visitor, and the narration */
+function setPad(a){if(!AU.c)return;if(AU.pad){AU.pad.stop();AU.pad=null}}
 function setModelSound(i){if(!AU.c)return;if(AU.model){AU.model.stop();AU.model=null}}
 function sfx(type,vol=1){if(!AU.c||!AU.on)return;const c=AU.c,n=c.currentTime,g=AU.G(0);g.connect(AU.m);
   const env=(a,p,d)=>{g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(p,n+a);g.gain.exponentialRampToValueAtTime(.0001,n+d)};
@@ -1488,10 +1488,10 @@ function up(e,cancel){const p=ptr.get(e.pointerId);if(!p)return;ptr.delete(e.poi
 cv.addEventListener('pointerup',e=>up(e,false));cv.addEventListener('pointercancel',e=>up(e,true));
 
 /* ---------- loop with adaptive resolution ---------- */
-let last=performance.now(),clock=0,fc=0,ft=16,qT=0,running=true,bad=0,good=0;
+let last=performance.now(),clock=0,fc=0,ft=16,qT=0,running=true,bad=0,good=0,prSteps=0;
 document.addEventListener('visibilitychange',()=>{running=!document.hidden;if(running){last=performance.now();requestAnimationFrame(loop)}});
 function loop(t){if(!running)return;const ms=t-last,dt=Math.min(.05,ms/1000);last=t;clock+=dt;cool-=dt;
-  ft=ft*.9+ms*.1;qT+=dt;if(qT>1){qT=0;if(ft>24){bad++;good=0}else if(ft<14){good++;bad=0}else{bad=0;good=0}if(bad>=2&&pr>PRMIN){pr=Math.max(PRMIN,pr-.15);R.setPixelRatio(pr);size();bad=0}else if(good>=6&&pr<PRMAX){pr=Math.min(PRMAX,pr+.1);R.setPixelRatio(pr);size();good=0}}
+  ft=ft*.95+Math.min(ms,100)*.05;qT+=dt;if(qT>1){qT=0;if(started&&!busy&&!dive&&ft>21)bad++;else bad=0;if(bad>=2&&pr>PRMIN&&prSteps<5){pr=Math.max(PRMIN,pr-.12);prSteps++;R.setPixelRatio(pr);size();bad=0}}
   if(dive){diveStep(dt)}
   else if(viewI>=0){const s=ST[viewI],o=AREAS[s.a].o,v=s.view;sway=damp(sway,clock-lastDrag>3&&!RM?Math.sin(clock*.22)*.5:0,1.2,dt);
     const a=s.ry+.3+sway+oaU,c=V(o.x+s.x,s.cy,o.z+s.z);fcs=damp(fcs,SEL.id?1:0,3,dt);if(SEL.id){partCenter(s,SEL.id,pcv);fcv.lerp(pcv,1-Math.exp(-6*dt))}else fcv.copy(c);c.lerp(fcv,fcs);const cx=c.x,cz=c.z,vr=v.r*1.35*(1-.45*fcs),want=V(cx+Math.sin(a)*vr,c.y+(v.h+.15)*(1-.5*fcs)+ohU,cz+Math.cos(a)*vr);
@@ -1515,18 +1515,18 @@ function loop(t){if(!running)return;const ms=t-last,dt=Math.min(.05,ms/1000);las
     p.tt+=RM?0:dt*(1+u.boost.value*2.5+(dive&&dive.p===p?ease(dive.t/.9)*8:0));u.t.value=p.tt;p.ot=(p.ot===undefined?9:p.ot)+dt;u.open.value=RM?1:Math.max(0,easeOB(p.ot/.9));
     p.fm.emissive.setHex(AREAS[p.area].acc).multiplyScalar(p.flash*.45+u.boost.value*.12);const dd=p.g.position.distanceTo(tv.set(pos.x-A.o.x,0,pos.z-A.o.z));if(dd<near){near=dd;nearP=p}portalFx(p,clock,u.boost.value)}
   edgeGlow(near,nearP);capTick();hud(dt,ms);
-  if(AU.c&&AU.on){AU.ph.gain.setTargetAtTime(viewI<0?.22*Math.pow(clamp(1-near/6,0,1),2):0,AU.c.currentTime,.2);if(area==='past'&&Math.random()<dt*2)sfx('crackle');
+  if(AU.c&&AU.on){
     if(AU.model){const k=AU.model;if(k.kind==='bubble')k.ctl.g.gain.setTargetAtTime(.25+.5*Math.random(),AU.c.currentTime,.03);if(k.kind==='trickle')k.ctl.g.gain.setTargetAtTime(AUS.pd,AU.c.currentTime,.15);if(k.kind==='stepper'){k.ctl.o.frequency.setTargetAtTime(200+Math.abs(Math.sin(clock*5.5))*170,AU.c.currentTime,.02);k.ctl.g.gain.setTargetAtTime(AUS.print?.6:0,AU.c.currentTime,.06)}}}
   ST.forEach((s,i)=>{if(s.a===area)s.glow.material.opacity=damp(s.glow.material.opacity,(i===hintI||i===viewI)?.22:0,5,dt)});
   if(++fc%5===0&&viewI<0&&started&&!busy){const h=hitAt(0,0,8),ni=h&&h.i!==undefined?h.i:-1,np=h&&h.p?h.p:null;if(ni!==hintI||np!==hintP){hintI=ni;hintP=np;if(ni>=0||np)sfx('hover');showHint()}}
   R.render(S,cam);requestAnimationFrame(loop)}
 const tapeIn=$('#tapeIn');{let h='';for(let d=-360;d<=720;d+=5){const x=d*4,lab=((d%360)+360)%360,nm={0:'N',90:'E',180:'S',270:'W'}[lab];h+=`<span style="left:${x}px;height:${d%15?6:11}px"></span>`;if(d%15===0)h+=`<b style="left:${x}px;${nm?'color:var(--era)':''}">${nm||String(lab).padStart(3,'0')}</b>`}tapeIn.innerHTML=h}
-let teleT=0;function hud(dt,ms){const yd=((-yaw*180/Math.PI)%360+360)%360;tapeIn.style.transform=`translateX(${-yd*4}px)`;teleT+=dt;if(teleT<.12)return;teleT=0;
+let teleT=0;function hud(dt,ms){return;/* the compass tape and readouts are hidden in this design */const yd=((-yaw*180/Math.PI)%360+360)%360;tapeIn.style.transform=`translateX(${-yd*4}px)`;teleT+=dt;if(teleT<.12)return;teleT=0;
   const ra=yd/15,hh=Math.floor(ra),mm=Math.floor((ra-hh)*60),ss=Math.floor(((ra-hh)*60-mm)*60);$('#tRA').textContent=`${String(hh).padStart(2,'0')}h ${String(mm).padStart(2,'0')}m ${String(ss).padStart(2,'0')}s`;
   const de=pitch*180/Math.PI,dd=Math.floor(Math.abs(de)),dm=Math.floor((Math.abs(de)-dd)*60);$('#tDE').textContent=`${de<0?'−':'+'}${String(dd).padStart(2,'0')}° ${String(dm).padStart(2,'0')}′`;$('#tFT').textContent=ft.toFixed(1)+' ms · ×'+pr.toFixed(2)}
-const edgeEl=$('#edge');let edgeO=0;
-function edgeGlow(near,p){const o=viewI<0&&p&&!RM?Math.pow(clamp(1-near/4.5,0,1),2)*.55:0;edgeO+= (o-edgeO)*.15;edgeEl.style.opacity=edgeO.toFixed(3);if(p)edgeEl.style.setProperty('--edge',hex(AREAS[p.area].acc));
-  $('#cross').classList.toggle('on',hintI>=0||!!hintP)}
+const edgeEl=$('#edge');let edgeO=0,edgeP=null,crossOn=false;
+function edgeGlow(near,p){const o=viewI<0&&p&&!RM?Math.pow(clamp(1-near/4.5,0,1),2)*.55:0;const eo=edgeO;edgeO+=(o-edgeO)*.15;if(Math.abs(eo-edgeO)>.002||(o===0&&edgeO>0&&edgeO<.003&&(edgeO=0,true)))edgeEl.style.opacity=edgeO.toFixed(3);if(p&&p!==edgeP){edgeP=p;edgeEl.style.setProperty('--edge',hex(AREAS[p.area].acc))}
+  const on=hintI>=0||!!hintP;if(on!==crossOn){crossOn=on;$('#cross').classList.toggle('on',on)}}
 const capEl=$('#cap'),vRing=$('#vRing');let capS='';
 let showUI=false,cineK=0;const mini=$('#mini');
 $('#mPlay').onclick=()=>voToggle();$('#mNext').onclick=()=>$('#next').click();$('#mOpen').onclick=()=>{showUI=true};
