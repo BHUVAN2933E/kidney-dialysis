@@ -419,7 +419,7 @@ header,#timeline,#hint,#help,#info,#pcard,#lead,#menuSheet{transition-property:o
 @media(max-width:860px){.card{grid-template-columns:1fr}.orrery{display:none}.copy{padding:8px}#tele{display:none}}
 @media(max-width:700px){#info{top:auto;left:0;right:0;bottom:0;width:auto;height:62dvh;transform:translateY(105%)}#it{font-size:30px}#cap{bottom:64dvh;font-size:17px}
   header{top:10px;left:10px;max-width:calc(100% - 20px);gap:8px}.brand .t{display:none}nav button{padding:0 9px}.acts .lbl{display:none}#disc .dots{display:none}#tape{top:120px;width:80vw}#timeline{bottom:10px}#timeline small{display:none}#help{display:none}#frame{display:none}}
-#npcTalk{position:fixed;left:50%;bottom:156px;transform:translateX(-50%);z-index:6;font:700 14px/1 Manrope,system-ui,sans-serif;letter-spacing:.04em;color:#14040a;background:var(--era);border:0;padding:12px 18px;border-radius:999px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px;animation:npcIn .35s ease}
+#npcTalk{position:fixed;left:50%;bottom:200px;transform:translateX(-50%);z-index:6;font:700 14px/1 Manrope,system-ui,sans-serif;letter-spacing:.04em;color:#14040a;background:var(--era);border:0;padding:12px 18px;border-radius:999px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:10px;animation:npcIn .35s ease}
 #npcTalk[hidden]{display:none}#npcTalk kbd{font:700 11px Manrope,sans-serif;padding:2px 6px;border:1px solid rgba(20,4,10,.4);border-radius:4px}
 @keyframes npcIn{from{opacity:0;transform:translate(-50%,10px)}}
 #npcChat{position:fixed;right:18px;bottom:96px;width:min(370px,calc(100% - 24px));max-height:min(520px,70vh);z-index:40;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45);animation:npcUp .3s ease;-webkit-user-select:text;user-select:text}
@@ -1550,12 +1550,17 @@ const NPC=(()=>{const ss=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));r
   const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
   const P=new Int16Array(b64(ABHI_P)),U=new Uint16Array(b64(ABHI_U)),I=new Uint16Array(b64(ABHI_I)),n=P.length/3;
   const pos3=new Float32Array(n*3),uv=new Float32Array(n*2),part=new Float32Array(n),wgt=new Float32Array(n);
-  for(let i=0;i<n;i++){const x=P[i*3]/1000,y=P[i*3+1]/1000,z=P[i*3+2]/1000,ax=Math.abs(x);pos3[i*3]=x;pos3[i*3+1]=y;pos3[i*3+2]=z;uv[i*2]=U[i*2]/65535;uv[i*2+1]=U[i*2+1]/65535;
-    if(y<1.42&&y>.55&&ax>(y<1.15?.195:.175)){part[i]=x>0?3:4;wgt[i]=ss(1.4,1.18,y)}else if(y<.98&&ax<.2){part[i]=x>0?1:2;wgt[i]=ss(.98,.8,y)}}
+  for(let i=0;i<n;i++){const x=P[i*3]/1000,y=P[i*3+1]/1000,z=P[i*3+2]/1000,ax=Math.abs(x);pos3[i*3]=x;pos3[i*3+1]=y;pos3[i*3+2]=z;uv[i*2]=U[i*2]/65535;uv[i*2+1]=U[i*2+1]/65535}
   /* smooth normals, welded by position so texture seams don't show */
   const nor=new Float32Array(n*3),acc={},kf=i=>P[i*3]+','+P[i*3+1]+','+P[i*3+2],a=new THREE.Vector3(),b=new THREE.Vector3(),c=new THREE.Vector3();
   for(let t=0;t<I.length;t+=3){const [i0,i1,i2]=[I[t],I[t+1],I[t+2]];a.fromArray(pos3,i0*3);b.fromArray(pos3,i1*3).sub(a);c.fromArray(pos3,i2*3).sub(a);b.cross(c);for(const i of [i0,i1,i2]){const k=kf(i);(acc[k]=acc[k]||[0,0,0]);acc[k][0]+=b.x;acc[k][1]+=b.y;acc[k][2]+=b.z}}
   for(let i=0;i<n;i++){const v=acc[kf(i)]||[0,1,0];a.fromArray(v).normalize();nor[i*3]=a.x;nor[i*3+1]=a.y;nor[i*3+2]=a.z}
+  /* arms: grow outward from the hands along the mesh, so trouser vertices near the hands never move with the arm */
+  const adj={};for(let t=0;t<I.length;t+=3){const k=[kf(I[t]),kf(I[t+1]),kf(I[t+2])];for(let q=0;q<3;q++){const st=adj[k[q]]||(adj[k[q]]=new Set());st.add(k[(q+1)%3]);st.add(k[(q+2)%3])}}
+  const kxy=k=>k.split(',').map(Number),arm=new Set();for(const k in adj){const [x,y]=kxy(k);if(Math.abs(x)>240&&y>600&&y<1000)arm.add(k)}
+  const stk=[...arm];while(stk.length){const k=stk.pop(),x0=kxy(k)[0];for(const w of adj[k]){if(arm.has(w))continue;const [x,y]=kxy(w);if(y<1100&&y>450&&Math.abs(x)>170&&Math.sign(x)===Math.sign(x0)){arm.add(w);stk.push(w)}}}
+  for(let i=0;i<n;i++){const x=pos3[i*3],y=pos3[i*3+1],ax=Math.abs(x),k=kf(i);
+    if(y<1.1?arm.has(k):(y<1.42&&ax>.175)){part[i]=x>0?3:4;wgt[i]=ss(1.4,1.18,y)}else if(y<.98&&ax<.26){part[i]=x>0?1:2;wgt[i]=ss(.98,.8,y)}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos3,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
   g.setAttribute('part',new THREE.BufferAttribute(part,1));g.setAttribute('wgt',new THREE.BufferAttribute(wgt,1));g.setIndex(new THREE.BufferAttribute(I,1));
   const tex=new THREE.TextureLoader().load(ABHI_TEX);tex.anisotropy=4;
@@ -1675,10 +1680,10 @@ function npcPlan(a,lx,lz){const k=a==='hall'?'hall':'room',P=NPC_POI[k],O=NPC_OB
   NPC.path=path;NPC.look=look}
 const NPC_QS=coarse?[1.25,-1.6]:[2.6,1.6];
 function npcTick(dt,t){const N=NPC,A=AREAS[area],o=A.o,G=N.G;
-  if(N.area!==area){N.area=area;const st=area==='hall'?[-.5,-5]:area==='quiz'?NPC_QS:[-3.6,3.4];G.position.set(o.x+st[0],0,o.z+st[1]);N.yaw=N.baseYaw=Math.PI;N.wait=2;N.path=null;N.look=null;N.pt=0;if(N.chat&&area==='quiz')npcClose()}
+  if(N.area!==area){N.area=area;const st=area==='hall'?(location.hash==='#abhi'?[0,2.3]:[-.5,-5]):area==='quiz'?NPC_QS:[-3.6,3.4];G.position.set(o.x+st[0],0,o.z+st[1]);N.yaw=N.baseYaw=Math.PI;N.wait=2;N.path=null;N.look=null;N.pt=0;if(N.chat&&area==='quiz')npcClose()}
   const lx=G.position.x-o.x,lz=G.position.z-o.z,px=pos.x-o.x,pz=pos.z-o.z,d=Math.hypot(px-lx,pz-lz);
   const quizMode=area==='quiz'&&QZ.on;N.near=d<2.8&&!busy;
-  if(N.near&&!N.wasNear&&!quizMode){N.wv=1.8}N.wasNear=N.near;
+  if(N.near&&!N.wasNear&&!quizMode&&started){N.wv=1.8}N.wasNear=N.near&&started;
   let moving=false,face=null;
   if(quizMode){N.tgt.set(NPC_QS[0],0,NPC_QS[1]);const dx=N.tgt.x-lx,dz=N.tgt.z-lz,dd=Math.hypot(dx,dz);if(dd>.1){moving=true;face=Math.atan2(dx,dz);const s=Math.min(dd,1.3*dt);G.position.x+=dx/dd*s;G.position.z+=dz/dd*s}else face=Math.atan2(px-lx,pz-lz)}
   else if(N.near||N.chat){face=Math.atan2(px-lx,pz-lz)}
