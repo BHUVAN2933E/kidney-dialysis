@@ -3548,6 +3548,9 @@
             enterkeyhint="go"
           /><button class="pri" type="submit">Continue →</button>
         </form>
+        <div class="row qrow" id="qPrevRow" hidden>
+          <button class="pri" id="qPrevBtn" type="button"></button>
+        </div>
         <div class="row qrow">
           <button id="qBoardBtn0" type="button">🏆 Leaderboard</button
           ><button id="qNameX" type="button">Back to the artery</button>
@@ -7895,7 +7898,7 @@
               if (to === "quiz") {
                 setTimeout(
                   () => {
-                    if (area === "quiz" && !QZ.on) quizPick();
+                    if (area === "quiz" && !QZ.on) askName();
                   },
                   RM ? 100 : 1400,
                 );
@@ -9078,15 +9081,35 @@
             } catch (_) {}
           }
           const bsort = (a, b) => b.s - a.s || a.t - b.t || a.at - b.at;
+          const bNameKey = (n) => String(n || "Guest").replace(/\s+/g, " ").trim().toLowerCase();
+          function boardDedupe(arr) {
+            const seen = new Set(),
+              out = [];
+            for (const x of (arr || []).slice().sort(bsort)) {
+              const k = bNameKey(x.n);
+              if (seen.has(k)) continue;
+              seen.add(k);
+              out.push(x);
+            }
+            return out.slice(0, 50);
+          }
           function boardAdd(d, e) {
             const b = boardGet();
-            const L = (b[d] || []).concat(e).sort(bsort).slice(0, 50);
+            const cur = boardDedupe(b[d] || []);
+            const key = bNameKey(e.n);
+            const idx = cur.findIndex((x) => bNameKey(x.n) === key);
+            let keptId = e.id;
+            if (idx >= 0) {
+              if (bsort(e, cur[idx]) < 0) cur[idx] = e;
+              else keptId = cur[idx].id;
+            } else cur.push(e);
+            const L = boardDedupe(cur);
             b[d] = L;
             boardSave(b);
-            return L;
+            return { list: L, id: keptId };
           }
           function boardRender(ol, d, meId, limit) {
-            const L = (boardGet()[d] || []).slice().sort(bsort);
+            const L = boardDedupe(boardGet()[d] || []);
             ol.textContent = "";
             if (!L.length) {
               const e = document.createElement("li");
@@ -9197,16 +9220,27 @@
             document.body.classList.add("quizon");
             document.body.classList.remove("qx");
             qShow("qName");
-            const i = $("#qNameI");
-            i.value = QZ.player || "";
+            const i = $("#qNameI"),
+              pr = $("#qPrevRow"),
+              pb = $("#qPrevBtn");
+            i.value = "";
+            i.placeholder = QZ.player ? "Or type a new name" : "Type your name";
+            if (QZ.player) {
+              pb.textContent = "Play as " + QZ.player + " →";
+              pr.hidden = false;
+            } else pr.hidden = true;
             setTimeout(() => {
               i.focus({ preventScroll: true });
-              i.select();
             }, 80);
           }
+          $("#qPrevBtn").onclick = () => {
+            if (!QZ.player) return;
+            sfx("arrive");
+            quizPick();
+          };
           $("#qNameF").onsubmit = (e) => {
             e.preventDefault();
-            const n = $("#qNameI").value.replace(/\s+/g, " ").trim().slice(0, 18);
+            const n = $("#qNameI").value.replace(/\s+/g, " ").trim().slice(0, 18) || QZ.player;
             if (!n) {
               const f = $("#qNameF");
               f.classList.remove("shake");
@@ -9473,14 +9507,17 @@
             const T = (performance.now() - QZ.start) / 1000,
               id = Date.now() + "-" + ((Math.random() * 1e6) | 0);
             QZ.lastId = id;
-            const L = boardAdd(QZ.diff, {
+            const res = boardAdd(QZ.diff, {
                 id,
                 n: QZ.player || "Guest",
                 s: s2,
                 t: Math.round(T * 10) / 10,
                 at: Date.now(),
               }),
-              place = L.findIndex((x) => x.id === id) + 1;
+              L = res.list,
+              keptId = res.id;
+            QZ.lastId = keptId;
+            const place = L.findIndex((x) => x.id === keptId) + 1;
             const rk = $("#qRank");
             rk.className = "mono rk" + (place === 1 ? " top" : "");
             rk.textContent =
@@ -9495,7 +9532,7 @@
                   " · " +
                   Math.round(T * 10) / 10 +
                   " s";
-            boardRender($("#qResL"), QZ.diff, id, 5);
+            boardRender($("#qResL"), QZ.diff, keptId, 5);
             if (place === 1 && s2 > 0)
               setTimeout(() => {
                 sfx("discover");
@@ -9593,7 +9630,7 @@
           }
           $("#qNext").onclick = qNext;
           $("#qAgain").onclick = () => {
-            quizStart(QZ.diff);
+            askName();
           };
           $("#qLvlBtn").onclick = quizPick;
           $("#qPickX").onclick = () => {
