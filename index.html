@@ -3400,6 +3400,49 @@
       #qPwErr[hidden] {
         display: none;
       }
+      #qAdmBar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        margin: 10px 0 4px;
+        padding: 8px 10px;
+        border: 1px solid rgba(255, 77, 106, 0.35);
+        background: rgba(255, 77, 106, 0.08);
+        border-radius: 8px;
+      }
+      #qAdmBar[hidden] {
+        display: none;
+      }
+      #qAdmBar span {
+        font-size: 11px;
+        color: var(--mute);
+        flex: 1 1 100%;
+      }
+      #qAdmBar button {
+        min-height: 34px;
+        padding: 0 12px;
+        font-size: 11px;
+      }
+      .board li .del {
+        margin-left: 8px;
+        min-height: 28px;
+        min-width: 28px;
+        padding: 0 7px;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 106, 106, 0.45);
+        background: rgba(255, 77, 106, 0.14);
+        color: #ff8a96;
+        font: 700 12px Manrope, sans-serif;
+        cursor: pointer;
+        flex: none;
+      }
+      .board li .del:hover {
+        background: #ff4d6a;
+        color: #14040a;
+        border-color: #ff4d6a;
+      }
       #npcQH {
         margin: 6px 0 10px;
         padding: 8px 12px;
@@ -3566,13 +3609,18 @@
         </div>
         <ol class="board" id="qBoardL"></ol>
         <form id="qPwF" hidden autocomplete="off">
-          <input id="qPwI" type="password" placeholder="Enter password to clear" aria-label="Leaderboard reset password" />
-          <button class="pri" type="submit">Confirm</button>
+          <input id="qPwI" type="password" placeholder="Enter admin password" aria-label="Leaderboard admin password" />
+          <button class="pri" type="submit">Unlock</button>
           <button type="button" id="qPwX">Cancel</button>
           <span id="qPwErr" class="mono" hidden>Incorrect password</span>
         </form>
+        <div id="qAdmBar" hidden>
+          <span class="mono">Admin unlocked · tap ✕ next to any player to remove them</span>
+          <button id="qClrAll" type="button">Clear entire board</button>
+          <button class="pri" id="qAdmDone" type="button">Done</button>
+        </div>
         <div class="row qrow">
-          <button id="qClr" type="button">Clear this board</button
+          <button id="qClr" type="button">Manage / Delete scores</button
           ><button class="pri" id="qBoardBack" type="button">Back</button>
         </div>
       </div>
@@ -9108,7 +9156,7 @@
             boardSave(b);
             return { list: L, id: keptId };
           }
-          function boardRender(ol, d, meId, limit) {
+          function boardRender(ol, d, meId, limit, editable) {
             const L = boardDedupe(boardGet()[d] || []);
             ol.textContent = "";
             if (!L.length) {
@@ -9118,10 +9166,11 @@
               ol.append(e);
               return;
             }
+            const lim = editable ? L.length : limit;
             const mi = L.findIndex((x) => x.id === meId);
             const rows = [];
-            L.slice(0, limit).forEach((x, i) => rows.push([x, i]));
-            if (mi >= limit) {
+            L.slice(0, lim).forEach((x, i) => rows.push([x, i]));
+            if (!editable && mi >= lim) {
               rows.push(null);
               rows.push([L[mi], mi]);
             }
@@ -9149,12 +9198,31 @@
               tm.className = "tm";
               tm.textContent = x.t.toFixed(1) + " s";
               li.append(rk, nm, sc, tm);
+              if (editable) {
+                const db = document.createElement("button");
+                db.type = "button";
+                db.className = "del";
+                db.textContent = "✕";
+                db.title = "Remove " + x.n;
+                db.setAttribute("aria-label", "Remove " + x.n);
+                db.onclick = () => {
+                  const b = boardGet(),
+                    key = bNameKey(x.n);
+                  b[d] = boardDedupe(b[d] || []).filter((r) => bNameKey(r.n) !== key);
+                  boardSave(b);
+                  boardTab(d);
+                  sfx("click");
+                  toast("Removed " + x.n + " from " + LVN[d]);
+                };
+                li.append(db);
+              }
               ol.append(li);
             });
           }
           let boardBack = "qPick";
           function boardOpen(d, back) {
             boardBack = back || "qPick";
+            QZ.adm = false;
             qShow("qBoardV");
             boardTab(d || QZ.diff || "easy");
           }
@@ -9163,10 +9231,13 @@
             document
               .querySelectorAll("#qTabs button")
               .forEach((b) => b.setAttribute("aria-selected", b.dataset.t === d));
-            boardRender($("#qBoardL"), d, QZ.lastId, 10);
+            boardRender($("#qBoardL"), d, QZ.lastId, 10, !!QZ.adm);
             const c = $("#qClr");
-            c.textContent = "Clear " + LVN[d] + " board";
+            c.hidden = !!QZ.adm;
+            c.textContent = "Manage / Delete scores";
             c.dataset.arm = "";
+            $("#qAdmBar").hidden = !QZ.adm;
+            $("#qClrAll").textContent = "Clear entire " + LVN[d] + " board";
             $("#qPwF").hidden = true;
             $("#qPwI").value = "";
             $("#qPwErr").hidden = true;
@@ -9189,12 +9260,9 @@
             e.preventDefault();
             const i = $("#qPwI");
             if (i.value === "bhuvan2933E") {
-              const b = boardGet();
-              delete b[QZ.bt];
-              boardSave(b);
+              QZ.adm = true;
               boardTab(QZ.bt);
-              sfx("whoosh");
-              toast(LVN[QZ.bt] + " leaderboard cleared");
+              sfx("arrive");
             } else {
               $("#qPwErr").hidden = false;
               i.value = "";
@@ -9202,7 +9270,21 @@
               i.focus({ preventScroll: true });
             }
           };
+          $("#qClrAll").onclick = () => {
+            if (!QZ.adm) return;
+            const b = boardGet();
+            delete b[QZ.bt];
+            boardSave(b);
+            boardTab(QZ.bt);
+            sfx("whoosh");
+            toast(LVN[QZ.bt] + " leaderboard cleared");
+          };
+          $("#qAdmDone").onclick = () => {
+            QZ.adm = false;
+            boardTab(QZ.bt);
+          };
           $("#qBoardBack").onclick = () => {
+            QZ.adm = false;
             qShow(boardBack);
             if (boardBack === "qPick") quizPick();
           };
