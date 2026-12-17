@@ -9061,13 +9061,17 @@
             extreme: { name: "Extreme", time: 8, pool: () => XBANK },
           };
           const TAUNTS = [
-            "Ouch.",
-            "The kidney is disappointed.",
-            "Filtered out.",
+            "Skill issue.",
+            "Bro really clicked that.",
+            "Easy mode is right there btw.",
+            "My grandma got 5/5.",
+            "Filtered out 💀",
+            "Confidence: 100. Accuracy: 0.",
+            "Did you even read the exhibits?",
             "Straight to the waste bottle.",
-            "Kolff would sigh.",
-            "Your nephrons felt that.",
-            "So close. Not really.",
+            "Kolff is crying rn.",
+            "Try clicking the right one next time.",
+            "Not even close.",
             "Dialysis can’t fix that.",
           ];
           const QZ = {
@@ -9420,6 +9424,8 @@
             $("#qQ").textContent = Q.q;
             const O = $("#qO");
             O.textContent = "";
+            let dodged = false;
+            const DODGE_MSG = ["Too slow! 😏", "Almost had it!", "Nice try 😂", "Missed me! 🏃‍♂️", "Nope! Catch me!"];
             Q.o.forEach((o, k) => {
               const b = document.createElement("button");
               b.type = "button";
@@ -9427,7 +9433,26 @@
               b.innerHTML = "<kbd></kbd>";
               b.append(o.t);
               b.onclick = () => qAnswer(k);
-              b.onpointerenter = () => sfx("ui");
+              b.onpointerenter = () => {
+                if (QZ.diff === "extreme" && !QZ.lock && !RM && o.ok && !dodged) {
+                  dodged = true;
+                  const siblings = [...O.children].filter((el) => el !== b);
+                  const target = siblings[(Math.random() * siblings.length) | 0];
+                  if (target) {
+                    const nextB = b.nextSibling;
+                    O.insertBefore(b, target);
+                    O.insertBefore(target, nextB);
+                    b.classList.remove("mv");
+                    void b.offsetWidth;
+                    b.classList.add("mv");
+                    relabel();
+                    sfx("bloop");
+                    toast(DODGE_MSG[(Math.random() * DODGE_MSG.length) | 0]);
+                    return;
+                  }
+                }
+                sfx("ui");
+              };
               O.append(b);
             });
             relabel();
@@ -9470,7 +9495,7 @@
                 });
                 relabel();
                 sfx("ui");
-              }, 2500);
+              }, 1650);
           }
           (() => {
             const c = document.createElement("canvas");
@@ -9530,7 +9555,7 @@
               qFx(
                 "ok",
                 X
-                  ? ["Survived!", "Unreal!", "How?!", "Genius!"][(Math.random() * 4) | 0]
+                  ? ["Pure luck.", "Lucky guess.", "You guessed.", "Accident.", "Okay chill."][(Math.random() * 5) | 0]
                   : ["Correct!", "Brilliant!", "Spot on!", "Nailed it!", "Excellent!"][(Math.random() * 5) | 0],
               );
               QC.pulse = 1;
@@ -9552,7 +9577,7 @@
                 const j = +b.dataset.k;
                 if (j !== k && j !== ci) b.classList.add("dim");
               });
-              qFx("bad", k < 0 ? "Time’s up" : X ? TAUNTS[(Math.random() * TAUNTS.length) | 0] : "Wrong");
+              qFx("bad", k < 0 ? (X ? "TOO SLOW 🐢" : "Time’s up") : X ? TAUNTS[(Math.random() * TAUNTS.length) | 0] : "Wrong");
               QC.err = 1.2;
               if (X) QZ.dead = true;
               const bp2 = tv.clone();
@@ -9570,7 +9595,7 @@
               (good ? "✓ " : (k < 0 ? "⏱ Too slow. " : "✗ ") + "The answer is “" + Q.o[ci].t + "”. ") + Q.e;
             e.hidden = false;
             const nb = $("#qNext");
-            nb.textContent = QZ.dead ? "See the damage →" : QZ.i < 4 ? "Next question →" : "See my score →";
+            nb.textContent = QZ.dead ? "Accept your defeat →" : QZ.i < 4 ? "Next question →" : "See my score →";
             nb.hidden = false;
             setTimeout(() => nb.focus({ preventScroll: true }), 400);
           }
@@ -9643,8 +9668,8 @@
             });
             const [t, d] = QZ.dead
               ? [
-                  "Game over",
-                  "You survived " + s2 + " of 5. " + TAUNTS[(Math.random() * TAUNTS.length) | 0] + " Try again?",
+                  ["SKILL ISSUE", "COOKED 💀", "EMOTIONAL DAMAGE", "FILTERED OUT"][(Math.random() * 4) | 0],
+                  "You only survived " + s2 + " of 5. " + TAUNTS[(Math.random() * TAUNTS.length) | 0] + " Easy mode is right there…",
                 ]
               : X && s2 === 5
                 ? ["LEGEND", "Five out of five on Extreme. Nobody does that. You did."]
@@ -9662,7 +9687,7 @@
                         : ["Keep exploring", "Flow through the gates, then take a new quiz."];
             $("#qRT").textContent = t;
             $("#qRD").textContent = d;
-            $("#qAgain").textContent = QZ.dead ? "Try again ↻" : "New quiz ↻";
+            $("#qAgain").textContent = QZ.dead ? "Run it back (if you dare) ↻" : "New quiz ↻";
             if (X && s2 === 5) {
               qFx("ok", "LEGEND");
               confetti();
@@ -12148,11 +12173,15 @@ vec3 pose(vec3 p,float nrm){
                   N.react = 1;
                   N.reactTxt =
                     QZ.score > N.lastScore
-                      ? ["Yes! Great answer!", "Told you you’d get it!", "Nailed it! 🎉"][(Math.random() * 3) | 0]
-                      : [
-                          "Oh no! Read the explanation, it helps for next time.",
-                          "So close! You’ll get the next one.",
-                        ][(Math.random() * 2) | 0];
+                      ? QZ.diff === "extreme"
+                        ? ["Pure luck. Bet you can’t do the next one 😏", "Okay, lucky guess… don’t get cocky.", "You definitely guessed that one."][(Math.random() * 3) | 0]
+                        : ["Yes! Great answer!", "Told you you’d get it!", "Nailed it! 🎉"][(Math.random() * 3) | 0]
+                      : QZ.diff === "extreme"
+                        ? ["HAHAHA told you! Easy mode is right there 💀", "Bro really picked that on Extreme 😂", "Skill issue. Read the exhibits next time!"][(Math.random() * 3) | 0]
+                        : [
+                            "Oh no! Read the explanation, it helps for next time.",
+                            "So close! You’ll get the next one.",
+                          ][(Math.random() * 2) | 0];
                 }
                 txt = N.reactTxt;
               } else {
