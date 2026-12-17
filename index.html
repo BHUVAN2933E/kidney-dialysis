@@ -7432,11 +7432,15 @@
             voStop();
             showUI = false;
             if (!AU.on) return;
+            initAudio();
+            if (AU.c && AU.c.state === "suspended") AU.c.resume().catch(() => {});
             VO.i = i;
             VO.st = "playing";
             VO.tts = false;
             VO.el = 0;
             VO.try = 0;
+            VO.a.muted = false;
+            VO.a.volume = 1;
             VO.a.src = voSrc(i, 0);
             VO.a.currentTime = 0;
             const src0 = VO.a.src;
@@ -7470,14 +7474,28 @@
               v = pickVoice();
             if (v) u.voice = v;
             u.rate = 0.98;
+            u.volume = 1;
             u.onend = () => {
               if (VO.cur === u && VO.st === "playing") {
                 VO.qi++;
                 ttsNext();
               }
             };
+            u.onerror = () => {
+              if (VO.cur === u && VO.st === "playing") {
+                VO.qi++;
+                ttsNext();
+              }
+            };
             VO.cur = u;
-            speechSynthesis.speak(u);
+            setTimeout(() => {
+              if (VO.cur === u && VO.st === "playing") {
+                try {
+                  speechSynthesis.resume();
+                } catch (_) {}
+                speechSynthesis.speak(u);
+              }
+            }, 35);
           }
           function voEnd() {
             VO.st = "done";
@@ -7489,6 +7507,15 @@
           }
           function voToggle() {
             if (viewI < 0) return;
+            if (!AU.on) {
+              AU.on = true;
+              try {
+                localStorage.setItem("dialysis-sound", "on");
+              } catch (_) {}
+              sndUI();
+              initAudio();
+              if (AU.m && AU.c) AU.m.gain.setTargetAtTime(1, AU.c.currentTime, 0.08);
+            }
             if (VO.st === "playing") {
               VO.st = "paused";
               if (VO.tts) {
