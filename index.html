@@ -1599,7 +1599,7 @@
         color: var(--mute);
         margin: 0;
       }
-      .ring {
+      .qres .ring {
         --p: 0;
         width: 150px;
         height: 150px;
@@ -1611,14 +1611,14 @@
         transition: --p 1s;
         position: relative;
       }
-      .ring::before {
+      .qres .ring::before {
         content: "";
         position: absolute;
         inset: 8px;
         border-radius: 50%;
         background: #1e060d;
       }
-      .ring b {
+      .qres .ring b {
         position: relative;
         font: 700 46px var(--serif);
       }
@@ -2810,10 +2810,13 @@
       }
       #vBtn svg.ring {
         position: absolute;
-        inset: -5px;
+        left: 50%;
+        top: 50%;
         width: 62px;
         height: 62px;
-        transform: rotate(-90deg);
+        margin: 0;
+        background: none;
+        transform: translate(-50%, -50%) rotate(-90deg);
         pointer-events: none;
       }
       #vBtn svg.ring circle {
