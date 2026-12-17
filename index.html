@@ -12078,7 +12078,6 @@ vec3 pose(vec3 p,float nrm){
             const quizMode = area === "quiz" && QZ.on;
             N.near = d < 2.8 && !busy;
             if (N.near && !N.wasNear && !quizMode && started) {
-              N.wv = 1.8;
               if (clock - (N.spokeAt || -99) > 12) {
                 N.spokeAt = clock;
                 N.tip = npcTipText();
@@ -12151,11 +12150,10 @@ vec3 pose(vec3 p,float nrm){
             N.ph += dt * 6.2 * N.amp;
             const sw = Math.sin(N.ph) * N.amp,
               br = Math.sin(t * 1.6) * 0.025 * (1 - N.amp);
-            N.wv = Math.max(0, N.wv - dt);
-            const we = NPC.ss(0, 0.35, N.wv) * NPC.ss(1.8, 1.45, N.wv);
+            N.wv = 0;
             const pe = NPC.ss(0, 0.4, N.pt || 0) * NPC.ss(2.4, 2, N.pt || 0) * (moving ? 0 : 1);
-            N.U2.uAng.value.set(sw * 0.45, -sw * 0.45, -sw * 0.32 * (1 - we) + br - pe * 0.42 - we * 0.38, sw * 0.32 + br);
-            N.U2.uWave.value = we * (0.24 + 0.14 * Math.sin(t * 9));
+            N.U2.uAng.value.set(sw * 0.45, -sw * 0.45, -sw * 0.32 + br - pe * 0.42, sw * 0.32 + br);
+            N.U2.uWave.value = 0;
             N.body.position.y = Math.abs(Math.sin(N.ph)) * 0.028 * N.amp;
             abhiAnimate(dt, t, N, moving, px - lx, pz - lz, d);
             /* what the bubble says */
