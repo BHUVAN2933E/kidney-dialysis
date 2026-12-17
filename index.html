@@ -3368,6 +3368,38 @@
           bottom: 150px;
         }
       }
+      #qPwF {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 10px 0 4px;
+      }
+      #qPwF[hidden] {
+        display: none;
+      }
+      #qPwI {
+        flex: 1;
+        min-width: 160px;
+        font: 500 14px Manrope, sans-serif;
+        color: var(--ink);
+        background: rgba(0, 0, 0, 0.35);
+        border: 1px solid var(--line);
+        padding: 9px 12px;
+        border-radius: 8px;
+        outline: none;
+      }
+      #qPwI:focus {
+        border-color: var(--era);
+      }
+      #qPwErr {
+        flex-basis: 100%;
+        color: #ff6a6a;
+        font-size: 10.5px;
+      }
+      #qPwErr[hidden] {
+        display: none;
+      }
       #npcQH {
         margin: 6px 0 10px;
         padding: 8px 12px;
@@ -3530,6 +3562,12 @@
           ><button type="button" data-t="extreme" class="lv-x">Extreme</button>
         </div>
         <ol class="board" id="qBoardL"></ol>
+        <form id="qPwF" hidden autocomplete="off">
+          <input id="qPwI" type="password" placeholder="Enter password to clear" aria-label="Leaderboard reset password" />
+          <button class="pri" type="submit">Confirm</button>
+          <button type="button" id="qPwX">Cancel</button>
+          <span id="qPwErr" class="mono" hidden>Incorrect password</span>
+        </form>
         <div class="row qrow">
           <button id="qClr" type="button">Clear this board</button
           ><button class="pri" id="qBoardBack" type="button">Back</button>
@@ -9106,26 +9144,40 @@
             const c = $("#qClr");
             c.textContent = "Clear " + LVN[d] + " board";
             c.dataset.arm = "";
+            $("#qPwF").hidden = true;
+            $("#qPwI").value = "";
+            $("#qPwErr").hidden = true;
           }
           document.querySelectorAll("#qTabs button").forEach((b) => (b.onclick = () => boardTab(b.dataset.t)));
           $("#qClr").onclick = () => {
-            const c = $("#qClr");
-            if (c.dataset.arm) {
+            const f = $("#qPwF"),
+              i = $("#qPwI");
+            f.hidden = false;
+            i.value = "";
+            $("#qPwErr").hidden = true;
+            setTimeout(() => i.focus({ preventScroll: true }), 40);
+          };
+          $("#qPwX").onclick = () => {
+            $("#qPwF").hidden = true;
+            $("#qPwI").value = "";
+            $("#qPwErr").hidden = true;
+          };
+          $("#qPwF").onsubmit = (e) => {
+            e.preventDefault();
+            const i = $("#qPwI");
+            if (i.value === "bhuvan2933E") {
               const b = boardGet();
               delete b[QZ.bt];
               boardSave(b);
               boardTab(QZ.bt);
               sfx("whoosh");
-              return;
+              toast(LVN[QZ.bt] + " leaderboard cleared");
+            } else {
+              $("#qPwErr").hidden = false;
+              i.value = "";
+              sfx("buzz");
+              i.focus({ preventScroll: true });
             }
-            c.dataset.arm = "1";
-            c.textContent = "Tap again to clear";
-            setTimeout(() => {
-              if (c.dataset.arm) {
-                c.dataset.arm = "";
-                c.textContent = "Clear " + LVN[QZ.bt] + " board";
-              }
-            }, 3000);
           };
           $("#qBoardBack").onclick = () => {
             qShow(boardBack);
